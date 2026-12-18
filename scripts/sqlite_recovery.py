@@ -56,24 +56,38 @@ def _open_readonly(path: Path) -> sqlite3.Connection:
         raise RecoveryError(f"Cannot open SQLite database read-only: {path.name}") from exc
 
 
+def _publish_no_replace(staged: Path, destination: Path) -> None:
+    """Atomically publish a completed same-filesystem file without clobbering.
+
+    os.link is an atomic create-if-absent operation. If the filesystem does not
+    support hard links, fail closed rather than falling back to replace().
+    """
+    try:
+        os.link(staged, destination)
+    except FileExistsError as exc:
+        raise RecoveryError(
+            f"Destination appeared during publication; refusing to overwrite: {destination}"
+        ) from exc
+    staged.unlink()
+
+
 def _write_json_atomic(path: Path, payload: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, temp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    staged = Path(temp_name)
     try:
-        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\\n") as stream:
             json.dump(payload, stream, indent=2, sort_keys=True)
-            stream.write("\n")
+            stream.write("\\n")
             stream.flush()
             os.fsync(stream.fileno())
-        os.replace(temp_name, path)
+        _publish_no_replace(staged, path)
     except Exception:
         try:
-            os.unlink(temp_name)
+            staged.unlink()
         except FileNotFoundError:
             pass
         raise
-
-
 def _online_copy(source: Path, staged: Path) -> None:
     source_db = _open_readonly(source)
     try:

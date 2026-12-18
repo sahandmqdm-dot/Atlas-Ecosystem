@@ -3,7 +3,7 @@
 ## Scope and safety
 The utility in scripts/sqlite_recovery.py provides a reusable recovery primitive. It does not discover databases, stop application writers, delete old archives, or modify live application databases. Operators must identify the database path, owner, active writers, retention policy, and storage destination before running it.
 
-It uses SQLite's online backup API (Connection.backup) rather than copying a live database file. This is important for databases using WAL mode. The source is opened read-only. Backup and restore destinations must be new paths; the tool refuses to overwrite existing files.
+It uses SQLite's online backup API (Connection.backup) rather than copying a live database file. This is important for databases using WAL mode. The source is opened read-only. Backup and restore destinations must be new paths; the tool refuses to overwrite existing files. Final publication uses an atomic same-filesystem hard-link create-if-absent operation for both database files and manifests. If the filesystem does not support this operation, the tool fails closed rather than falling back to an overwrite-capable rename. Keep staging files and destination paths on the same filesystem (the tool stages beside each destination).
 
 ## Commands
 
@@ -40,4 +40,4 @@ The adjacent manifest is named <backup-file>.manifest.json. It records UTC creat
 
 ## Current certification boundary
 
-Automated tests cover round-trip restore, integrity, tamper detection, missing source, and overwrite refusal. Passing these tests does not certify any Atlas/APEX/ChartAnalyzer database. No live database has been selected, backed up, or restored by this change. A clean-machine recovery drill and application-level validation remain mandatory.
+Automated tests cover round-trip restore, integrity, tamper detection, missing source, ordinary overwrite refusal, and a simulated concurrent destination-creation race. Passing these tests does not certify any Atlas/APEX/ChartAnalyzer database. No live database has been selected, backed up, or restored by this change. A clean-machine recovery drill and application-level validation remain mandatory.

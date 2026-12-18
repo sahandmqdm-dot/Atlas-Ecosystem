@@ -1,0 +1,53 @@
+# Migration and Recovery
+
+## Scope
+
+This umbrella pins the GitHub `main` baseline of AtlasTrading, APEX-Quant, and ChartAnalyzer. It does not yet contain or certify every local-only tool, runtime database, market-history archive, or Android deployment state.
+
+## Architecture
+
+AtlasTrading is the single source of truth for canonical market data and shared contracts. APEX-Quant and ChartAnalyzer consume Atlas interfaces. Do not create competing canonical collectors in downstream projects.
+
+## Reconstruct on a new machine
+
+1. Install Git and the runtime versions documented in each component repository.
+2. Authenticate to GitHub. APEX-Quant is private and requires read permission.
+3. Run `git clone --recurse-submodules https://github.com/sahandmqdm-dot/Atlas-Ecosystem.git`.
+4. Run `./scripts/verify-pins.ps1` in PowerShell.
+5. Read each component README and install dependencies in isolated environments.
+6. Configure secrets through a local secret manager or protected environment variables. Never commit populated `.env` files or tokens.
+7. Start Atlas first; validate health, Clock Authority, data quality, and API contract.
+8. Connect APEX and ChartAnalyzer to the compatible Atlas API.
+9. Keep execution in DRY_RUN / paper-only mode and verify the Kill Switch.
+
+## Data backup / restore
+
+Runtime SQLite databases and market-history datasets are not stored in Git. For each database, record authoritative path, owner process, schema version, timestamp, integrity check, and SHA-256. Use SQLite backup API or another transactionally consistent mechanism; restore to staging, run `PRAGMA integrity_check` plus application-level validation, then promote. Preserve the source until the restored copy is validated and backed up independently.
+
+Secrets, exchange keys, VPN credentials, browser profiles, logs, caches, runtime files, and backups must stay out of source control.
+
+## Excluded work
+
+- Atlas PR #6: validated market context API, open and not merged.
+- Atlas PR #7: migration manifest/runbook, CI passed, not merged.
+- ChartAnalyzer PR #84: draft, 372 commits ahead / 5 behind the reviewed main baseline; requires deletion inventory, parity/security review, and full tests before merge.
+
+## Local-only components requiring separate review
+
+- Trading-Market-Data-Contracts: draft schemas and tests; validate against actual Atlas API and consumers before publishing.
+- FuturesForecastEngine: research-only source with local SQLite/CSV data; separate source from research data before publishing.
+- QuantCommandCenter: dashboard source mixed with backups/runtime; perform security and scope audit before publishing.
+- AtlasTrading-MobileBase: preserve the detached worktree; only selectively recovered MarketContext is in Atlas PR #6. Do not wholesale-copy legacy mobile_server.py/provider_snapshot.py without review.
+
+## Acceptance criteria
+
+- [ ] Recursive clone succeeds and all three pins match the manifest.
+- [ ] Clean-machine dependency installation succeeds.
+- [ ] Atlas health, clock, and data-quality checks pass.
+- [ ] APEX and ChartAnalyzer consume the intended Atlas contract.
+- [ ] Component tests/lint/build pass.
+- [ ] SQLite backup restores and passes integrity/application checks.
+- [ ] Secrets are absent from Git and logs.
+- [ ] DRY_RUN and Kill Switch are verified.
+
+The ecosystem is not migration-certified until all acceptance items have recorded evidence.

@@ -2,12 +2,15 @@
   "manifest_version": 1,
   "bundle_name": "Atlas Ecosystem",
   "snapshot_date": "2026-12-18",
-  "snapshot_status": "Atlas-market-context-API-merged-and-pinned; ChartAnalyzer-consolidation-and-command-center-pending",
+  "snapshot_status": "five-repository-source-bundle-pinned; Atlas-provider-route-correction-merged; local-command-center-and-ChartAnalyzer-consolidation-pending",
   "architecture": {
     "system_of_record": "AtlasTrading",
     "market_data_authority": "AtlasTrading",
     "shared_contracts": "Trading-Market-Data-Contracts",
-    "consumers": ["APEX-Quant", "ChartAnalyzer"],
+    "consumers": [
+      "APEX-Quant",
+      "ChartAnalyzer"
+    ],
     "policy": "Downstream projects consume Atlas contracts and must not create competing canonical market-data collectors."
   },
   "repositories": {
@@ -16,7 +19,7 @@
       "path": "modules/AtlasTrading",
       "visibility": "public",
       "branch": "main",
-      "ref": "76d9a892103142d4d1fa6c455cc685284fb34222"
+      "ref": "697d003100ffef01f7a8a3ce46cbb8c352131fd3"
     },
     "apex": {
       "repository": "sahandmqdm-dot/APEX-Quant",
@@ -81,17 +84,18 @@
     "binance": "excluded"
   },
   "certification": {
-    "core_submodule_pins": "AtlasTrading-main-pinned-after-PR-6-merge",
+    "core_submodule_pins": "AtlasTrading-main-pinned-after-PR-8-merge",
     "contracts_local_tests": "12-passed",
     "contracts_ci": "success",
     "ffe_local_tests": "68-passed",
     "ffe_ci": "success",
     "atlas_pr_6_head_ci": "success",
-    "atlas_post_merge_ci": "in-progress",
-    "umbrella_ci": "success-after-manifest-sync-PR-3",
+    "atlas_post_merge_ci": "pending",
+    "umbrella_ci": "pending-after-Atlas-PR-8-pin-update",
     "clean_machine_restore": "not_tested",
     "database_restore": "not_tested",
-    "local_workspace_parity": "not_certified"
+    "local_workspace_parity": "not_certified",
+    "atlas_pr_8_ci": "success"
   },
   "merged_work": [
     {
@@ -115,6 +119,14 @@
       "pull_request": 6,
       "merge_commit": "76d9a892103142d4d1fa6c455cc685284fb34222",
       "title": "feat(api): expose validated market context",
+      "merged_at": "2026-12-18",
+      "included_in_atlas_main": true
+    },
+    {
+      "repository": "sahandmqdm-dot/AtlasTrading",
+      "pull_request": 8,
+      "merge_commit": "697d003100ffef01f7a8a3ce46cbb8c352131fd3",
+      "title": "fix(api): distinguish Ramzinex market-pairs snapshot route",
       "merged_at": "2026-12-18",
       "included_in_atlas_main": true
     }

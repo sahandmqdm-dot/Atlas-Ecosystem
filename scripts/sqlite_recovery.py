@@ -17,6 +17,7 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 
 MANIFEST_SUFFIX = ".manifest.json"
@@ -46,8 +47,9 @@ def _integrity_check(connection: sqlite3.Connection) -> None:
 
 
 def _open_readonly(path: Path) -> sqlite3.Connection:
-    # URI mode=ro prevents accidental writes to the source database.
-    uri = f"file:{path.resolve().as_posix()}?mode=ro"
+    # URI mode=ro prevents accidental writes; quote special URI characters.
+    uri_path = quote(path.resolve().as_posix(), safe="/:")
+    uri = f"file:{uri_path}?mode=ro"
     try:
         return sqlite3.connect(uri, uri=True, timeout=30)
     except sqlite3.Error as exc:
@@ -73,7 +75,8 @@ def _write_json_atomic(path: Path, payload: dict[str, Any]) -> None:
 
 
 def _online_copy(source: Path, staged: Path) -> None:
-    with _open_readonly(source) as source_db:
+    source_db = _open_readonly(source)
+    try:
         _integrity_check(source_db)
         destination_db = sqlite3.connect(staged, timeout=30)
         try:
@@ -81,6 +84,8 @@ def _online_copy(source: Path, staged: Path) -> None:
             _integrity_check(destination_db)
         finally:
             destination_db.close()
+    finally:
+        source_db.close()
 
 
 def create_backup(source: Path, destination: Path) -> dict[str, Any]:
@@ -139,8 +144,11 @@ def verify_backup(backup: Path) -> dict[str, Any]:
     if metadata.get("sha256") != _sha256(backup):
         raise RecoveryError("Backup SHA-256 does not match manifest.")
 
-    with _open_readonly(backup) as connection:
+    connection = _open_readonly(backup)
+    try:
         _integrity_check(connection)
+    finally:
+        connection.close()
     return metadata
 
 
@@ -157,8 +165,11 @@ def restore_backup(backup: Path, target: Path) -> dict[str, Any]:
     try:
         _online_copy(backup, staged)
         # Re-open and verify the staged copy before making it visible.
-        with _open_readonly(staged) as connection:
+        connection = _open_readonly(staged)
+        try:
             _integrity_check(connection)
+        finally:
+            connection.close()
         os.replace(staged, target)
     except Exception:
         try:

@@ -7,3 +7,6 @@
 [submodule "modules/ChartAnalyzer"]
 	path = modules/ChartAnalyzer
 	url = https://github.com/sahandmqdm-dot/ChartAnalyzer.git
+[submodule "modules/Trading-Market-Data-Contracts"]
+	path = modules/Trading-Market-Data-Contracts
+	url = https://github.com/sahandmqdm-dot/Trading-Market-Data-Contracts.git

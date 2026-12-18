@@ -93,7 +93,7 @@ The APEX-Quant, Trading-Market-Data-Contracts, and FuturesForecastEngine submodu
 - **QuantCommandCenter:** local-only; source/runtime/backup separation and security review are pending. It is intentionally not pinned or published here.
 - **AtlasTrading-MobileBase:** retained as a separate worktree; only selectively reviewed code has been recovered into Atlas.
 - **ChartAnalyzer PR #84:** remains Draft due to large-scale deletion/replacement risk. Do not treat the feature branch as the current pinned ChartAnalyzer release.
-- **Atlas PR #8:** provider-route correction is under CI validation; it is not included in the pinned Atlas commit until merged and the umbrella pin is refreshed.
+- **Atlas PR #8:** provider-route correction has been merged into Atlas main; the umbrella pin is being advanced to that exact commit in the current integration update.
 
 ## Readiness
 

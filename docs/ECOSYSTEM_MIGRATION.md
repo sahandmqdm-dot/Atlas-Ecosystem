@@ -74,7 +74,7 @@ The current umbrella does not certify these operational drills.
 - QuantCommandCenter: local source is mixed with runtime/backups; 20 local tests were reported passing. It needs a targeted secret/config audit and source/runtime separation before publication.
 - AtlasTrading-MobileBase: preserve the detached worktree. Only selectively reviewed functionality should be recovered; do not wholesale-copy legacy mobile_server.py or provider_snapshot.py.
 - ChartAnalyzer PR #84: Draft; deletion inventory, feature parity, security review, clean-machine tests and migration/rollback evidence are required before merge.
-- Atlas PR #8: provider route metadata correction is pending CI. The current umbrella pin intentionally remains on the last verified Atlas main commit until that PR passes and is merged.
+- Atlas PR #8: provider route metadata correction passed Python 3.12 and full repository CI, then merged. The umbrella pin is being advanced to the merge commit in this integration update.
 
 ## 8. Acceptance gates for production-readiness
 

@@ -68,8 +68,13 @@ def test_verify_detects_tampering(tmp_path: Path) -> None:
     backup = tmp_path / "backup.sqlite3"
     make_database(source)
     create_backup(source, backup)
-    with backup.open("ab") as stream:
-        stream.write(b"tamper")
+    original_size = backup.stat().st_size
+    with backup.open("r+b") as stream:
+        stream.seek(original_size // 2)
+        original = stream.read(1)
+        stream.seek(original_size // 2)
+        stream.write(bytes([original[0] ^ 0x01]))
+    assert backup.stat().st_size == original_size
     with pytest.raises(RecoveryError, match="SHA-256"):
         verify_backup(backup)
 

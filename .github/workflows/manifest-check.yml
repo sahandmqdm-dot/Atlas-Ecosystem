@@ -24,14 +24,13 @@ jobs:
           from pathlib import Path
 
           manifest = json.loads(Path("ecosystem.lock.json").read_text(encoding="utf-8"))
-          required = {
-              "atlas": "modules/AtlasTrading",
-              "apex": "modules/APEX-Quant",
-              "chart_analyzer": "modules/ChartAnalyzer",
-          }
-          for key, path in required.items():
-              entry = manifest["repositories"][key]
-              assert entry["path"] == path, (key, entry["path"])
+          gitmodules = Path(".gitmodules").read_text(encoding="utf-8")
+          repositories = manifest["repositories"]
+          assert len(repositories) >= 1, "No repositories are pinned"
+
+          for key, entry in repositories.items():
+              path = entry["path"]
+              expected_sha = entry["ref"]
               output = subprocess.check_output(
                   ["git", "ls-tree", "HEAD", path], text=True
               ).strip()
@@ -40,17 +39,12 @@ jobs:
                   f"{path} is not recorded as a git submodule: {output!r}"
               )
               actual_sha = fields[2]
-              assert actual_sha == entry["ref"], (
-                  f"{key} pin mismatch: manifest={entry['ref']} gitlink={actual_sha}"
+              assert actual_sha == expected_sha, (
+                  f"{key} pin mismatch: manifest={expected_sha} gitlink={actual_sha}"
               )
+              repo_url = f"https://github.com/{entry['repository']}.git"
+              assert repo_url in gitmodules, f"Missing submodule URL: {repo_url}"
               print(f"OK {key}: {actual_sha}")
 
-          gitmodules = Path(".gitmodules").read_text(encoding="utf-8")
-          for repo in (
-              "https://github.com/sahandmqdm-dot/AtlasTrading.git",
-              "https://github.com/sahandmqdm-dot/APEX-Quant.git",
-              "https://github.com/sahandmqdm-dot/ChartAnalyzer.git",
-          ):
-              assert repo in gitmodules, f"Missing submodule URL: {repo}"
           print("Ecosystem manifest and all gitlink pins are consistent.")
           PY

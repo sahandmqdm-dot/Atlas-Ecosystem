@@ -90,12 +90,15 @@
     "ffe_local_tests": "68-passed",
     "ffe_ci": "success",
     "atlas_pr_6_head_ci": "success",
-    "atlas_post_merge_ci": "pending",
-    "umbrella_ci": "pending-after-Atlas-PR-8-pin-update",
+    "atlas_post_merge_ci": "success",
+    "umbrella_ci": "success-after-Atlas-PR-8-pin-and-readiness-docs",
     "clean_machine_restore": "not_tested",
     "database_restore": "not_tested",
     "local_workspace_parity": "not_certified",
-    "atlas_pr_8_ci": "success"
+    "atlas_pr_8_ci": "success",
+    "apex_ci": "success",
+    "chart_analyzer_ci": "tests-security-and-regression-success",
+    "chart_analyzer_advisory_static_analysis": "failure-nonblocking-existing-main-branch"
   },
   "merged_work": [
     {

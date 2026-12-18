@@ -112,7 +112,7 @@ def create_backup(source: Path, destination: Path) -> dict[str, Any]:
             "integrity_check": "ok",
             "method": "sqlite3.Connection.backup",
         }
-        os.replace(staged, destination)
+        _publish_no_replace(staged, destination)
         _write_json_atomic(_manifest_path(destination), metadata)
         return metadata
     except Exception:
@@ -170,7 +170,7 @@ def restore_backup(backup: Path, target: Path) -> dict[str, Any]:
             _integrity_check(connection)
         finally:
             connection.close()
-        os.replace(staged, target)
+        _publish_no_replace(staged, target)
     except Exception:
         try:
             staged.unlink()

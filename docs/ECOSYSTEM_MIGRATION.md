@@ -2,16 +2,16 @@
 
 ## Scope
 
-This umbrella pins AtlasTrading, APEX-Quant, ChartAnalyzer, and the draft Trading-Market-Data-Contracts repository. It does not yet contain or certify every local-only tool, runtime database, market-history archive, or Android deployment state.
+This umbrella pins AtlasTrading, APEX-Quant, ChartAnalyzer, draft Trading-Market-Data-Contracts, and research-only FuturesForecastEngine. It does not yet contain or certify every local-only tool, runtime database, market-history archive, or Android deployment state.
 
 ## Architecture
 
-AtlasTrading is the single source of truth for canonical market data. Trading-Market-Data-Contracts defines exchange-neutral schemas and conformance tests, but remains draft until mapped to live Atlas gateway payloads and validated by APEX and ChartAnalyzer. Downstream applications consume Atlas interfaces; do not create competing canonical collectors.
+AtlasTrading is the single source of truth for canonical market data. Trading-Market-Data-Contracts defines exchange-neutral schemas and conformance tests, but remains draft until mapped to live Atlas gateway payloads and validated by APEX and ChartAnalyzer. Downstream applications consume Atlas interfaces; do not create competing canonical collectors. FuturesForecastEngine is a research-only evaluator and cannot authorize trades or replace APEX risk controls.
 
 ## Reconstruct on a new machine
 
 1. Install Git and the runtime versions documented in each component repository.
-2. Authenticate to GitHub. APEX-Quant and Trading-Market-Data-Contracts are private and require read permission.
+2. Authenticate to GitHub. APEX-Quant, Trading-Market-Data-Contracts, and FuturesForecastEngine are private and require read permission.
 3. Run `git clone --recurse-submodules https://github.com/sahandmqdm-dot/Atlas-Ecosystem.git`.
 4. Run `./scripts/verify-pins.ps1` in PowerShell.
 5. Read each component README and install dependencies in isolated environments.
@@ -35,13 +35,12 @@ Secrets, exchange keys, VPN credentials, browser profiles, logs, caches, runtime
 
 ## Local-only components requiring separate review
 
-- FuturesForecastEngine: research-only source with local SQLite/CSV data; 68 local tests pass. Its code must be separated from data, logs and backup copies, and dependency metadata must be made reproducible before publication.
-- QuantCommandCenter: dashboard source mixed with backups/runtime; 20 local tests pass. Perform security and scope review; exclude browser profiles, caches, logs, runtime state and backups.
+- QuantCommandCenter: dashboard source mixed with backups/runtime; 20 local tests pass. Perform security and scope review; exclude browser profiles, caches, logs, runtime state and backups. It is not yet included in this pinned baseline.
 - AtlasTrading-MobileBase: preserve the detached worktree; only selectively recovered MarketContext is in Atlas PR #6. Do not wholesale-copy legacy mobile_server.py/provider_snapshot.py without review.
 
 ## Acceptance criteria
 
-- [ ] Recursive clone succeeds and all four pins match the manifest.
+- [ ] Recursive clone succeeds and all five pins match the manifest.
 - [ ] Clean-machine dependency installation succeeds.
 - [ ] Atlas health, clock, and data-quality checks pass.
 - [ ] Draft contracts match actual Atlas payloads and pass consumer conformance tests.

@@ -1,53 +1,95 @@
-# Migration and Recovery
+# Ecosystem Migration and Recovery Guide
 
-## Scope
+## 1. Scope and release boundary
 
-This umbrella pins AtlasTrading, APEX-Quant, ChartAnalyzer, draft Trading-Market-Data-Contracts, and research-only FuturesForecastEngine. It does not yet contain or certify every local-only tool, runtime database, market-history archive, or Android deployment state.
+This repository is a reproducible source bundle for five independently versioned Git repositories: AtlasTrading, APEX-Quant, ChartAnalyzer, Trading-Market-Data-Contracts, and FuturesForecastEngine.
 
-## Architecture
+It does not contain or certify every local-only tool, production database, market-history archive, Android runtime state, or deployment secret. The exact source revisions are recorded in `ecosystem.lock.json` and as Git submodule pointers.
 
-AtlasTrading is the single source of truth for canonical market data. Trading-Market-Data-Contracts defines exchange-neutral schemas and conformance tests, but remains draft until mapped to live Atlas gateway payloads and validated by APEX and ChartAnalyzer. Downstream applications consume Atlas interfaces; do not create competing canonical collectors. FuturesForecastEngine is a research-only evaluator and cannot authorize trades or replace APEX risk controls.
+## 2. Canonical architecture
 
-## Reconstruct on a new machine
+AtlasTrading is the single source of truth for canonical market data. It owns collection, source validation, timestamps, quality gates, market context, and read-only data APIs.
+
+Trading-Market-Data-Contracts defines exchange-neutral schemas and conformance tests. It remains a draft until:
+1. Actual Atlas gateway payloads are captured and mapped.
+2. Required/optional fields, units, timestamps, nullability and freshness semantics are validated.
+3. APEX-Quant and ChartAnalyzer pass consumer conformance tests against the same contract version.
+
+APEX-Quant and ChartAnalyzer consume Atlas interfaces. Do not add independent canonical collectors to downstream applications. FuturesForecastEngine is a research-only evaluator and cannot authorize trades or replace APEX governance/risk controls.
+
+## 3. Clone and verify
 
 1. Install Git and the runtime versions documented in each component repository.
-2. Authenticate to GitHub. APEX-Quant, Trading-Market-Data-Contracts, and FuturesForecastEngine are private and require read permission.
-3. Run `git clone --recurse-submodules https://github.com/sahandmqdm-dot/Atlas-Ecosystem.git`.
-4. Run `./scripts/verify-pins.ps1` in PowerShell.
-5. Read each component README and install dependencies in isolated environments.
-6. Configure secrets through a local secret manager or protected environment variables. Never commit populated `.env` files or tokens.
-7. Start Atlas first; validate health, Clock Authority, data quality, and API contract.
-8. Validate the draft contracts against actual Atlas payloads before wiring consumers.
-9. Connect APEX and ChartAnalyzer to the compatible Atlas API.
-10. Keep execution in DRY_RUN / paper-only mode and verify the Kill Switch.
+2. Authenticate to GitHub. APEX-Quant, Trading-Market-Data-Contracts and FuturesForecastEngine are private.
+3. Clone recursively:
+   `git clone --recurse-submodules https://github.com/sahandmqdm-dot/Atlas-Ecosystem.git`
+4. Run `./scripts/verify-pins.ps1` on Windows PowerShell.
+5. On Linux/macOS/Termux, verify each submodule HEAD against `ecosystem.lock.json` (see README).
+6. Install each component in an isolated environment, following its own README and lock/dependency files.
+7. Run component CI/test commands before starting services.
 
-## Data backup / restore
+Never place tokens in Git URLs, source files, command history, logs, or committed environment files. Use Git Credential Manager, `gh auth setup-git`, or a protected secret manager.
 
-Runtime SQLite databases and market-history datasets are not stored in Git. For each database, record authoritative path, owner process, schema version, timestamp, integrity check, and SHA-256. Use SQLite backup API or another transactionally consistent mechanism; restore to staging, run `PRAGMA integrity_check` plus application-level validation, then promote. Preserve the source until the restored copy is validated and backed up independently.
+## 4. Recommended startup and integration order
 
-Secrets, exchange keys, VPN credentials, browser profiles, logs, caches, runtime files, and backups must stay out of source control.
+1. Start Atlas in read-only / DRY_RUN mode.
+2. Verify Atlas health and API bind configuration. Non-loopback binding must require a strong token and TLS.
+3. Verify Clock Authority journal integrity, independent-source quorum, freshness and ingestion gate. A diagnostic clock measurement alone is not PIT certification.
+4. Verify provider payload timestamps, source identity, symbol mapping, OHLCV availability, spread, order book, mark/index/funding/OI coverage and stale/gap handling. Do not infer provider capability from a provider name alone.
+5. Validate Market Context API responses for Spot and Futures. Spot must not advertise derivatives-only risk capabilities.
+6. Validate the draft contracts against actual Atlas payloads.
+7. Run APEX and ChartAnalyzer consumer conformance tests against the exact contract/API versions.
+8. Keep execution disabled. Confirm DRY_RUN, risk authorization false, order submission false, and Kill Switch behavior before any separate operational approval.
 
-## Excluded work
+The Market Context API is read-only. It does not imply provider health or guarantee that a provider is reachable at runtime.
 
-- Atlas PR #6: validated market context API, open and not merged.
-- Atlas PR #7: migration manifest/runbook, CI passed, not merged.
-- ChartAnalyzer PR #84: draft, 372 commits ahead / 5 behind the reviewed main baseline; requires deletion inventory, parity/security review, and full tests before merge.
+## 5. Data and recovery boundaries
 
-## Local-only components requiring separate review
+Runtime SQLite databases and market-history datasets are not stored in Git. For each data store, inventory:
+- Exact authoritative path and owning process.
+- Schema/version and data retention policy.
+- Last successful write and clock/source provenance.
+- File size and SHA-256.
+- SQLite integrity result and backup timestamp.
 
-- QuantCommandCenter: dashboard source mixed with backups/runtime; 20 local tests pass. Perform security and scope review; exclude browser profiles, caches, logs, runtime state and backups. It is not yet included in this pinned baseline.
-- AtlasTrading-MobileBase: preserve the detached worktree; only selectively recovered MarketContext is in Atlas PR #6. Do not wholesale-copy legacy mobile_server.py/provider_snapshot.py without review.
+Use SQLite's online backup API or another transactionally consistent mechanism. Restore only to a new staging path; run `PRAGMA integrity_check` and application-level validation; compare row counts/ranges/checksums where appropriate; then promote through a documented change. Preserve the source until the restored copy is independently validated and backed up. The recovery utility intentionally does not discover databases, stop writers, prune files, or modify live databases.
 
-## Acceptance criteria
+Never commit secrets, keys, populated .env files, runtime databases, market-history archives, browser profiles, logs, caches, or backups.
 
-- [ ] Recursive clone succeeds and all five pins match the manifest.
-- [ ] Clean-machine dependency installation succeeds.
-- [ ] Atlas health, clock, and data-quality checks pass.
-- [ ] Draft contracts match actual Atlas payloads and pass consumer conformance tests.
-- [ ] APEX and ChartAnalyzer consume the intended Atlas contract.
-- [ ] Tests, lint, and build pass for every component.
-- [ ] SQLite backup restores and passes integrity/application checks.
-- [ ] Secrets are absent from Git and logs.
-- [ ] DRY_RUN and Kill Switch are verified.
+## 6. Android / Windows topology
 
-The ecosystem is not migration-certified until all acceptance items have recorded evidence.
+Windows is the intended central source repository and primary data store. Android/Termux is a secondary collection/monitoring/failover node. Do not assume that a phone is a full substitute for the Windows data store or that failover is safe merely because a health endpoint responds.
+
+Before enabling automatic failover, validate:
+- Single-writer/lease behavior and split-brain prevention.
+- Clock Authority and monotonic freshness checks.
+- Durable queue/checkpoint semantics and replay idempotency.
+- Recovery-to-primary only after sustained health and data parity.
+- Power, network, storage and process restart behavior under real outage tests.
+
+The current umbrella does not certify these operational drills.
+
+## 7. Local-only components and open review
+
+- QuantCommandCenter: local source is mixed with runtime/backups; 20 local tests were reported passing. It needs a targeted secret/config audit and source/runtime separation before publication.
+- AtlasTrading-MobileBase: preserve the detached worktree. Only selectively reviewed functionality should be recovered; do not wholesale-copy legacy mobile_server.py or provider_snapshot.py.
+- ChartAnalyzer PR #84: Draft; deletion inventory, feature parity, security review, clean-machine tests and migration/rollback evidence are required before merge.
+- Atlas PR #8: provider route metadata correction is pending CI. The current umbrella pin intentionally remains on the last verified Atlas main commit until that PR passes and is merged.
+
+## 8. Acceptance gates for production-readiness
+
+- [ ] Recursive clone works with least-privilege GitHub access.
+- [ ] All five submodule pins match the manifest.
+- [ ] Clean-machine dependency install and builds pass for every component.
+- [ ] Atlas API, Clock Authority and data-quality gates pass with real provider evidence.
+- [ ] Provider capability claims match implemented adapters and live payload tests.
+- [ ] Contract schemas match real Atlas gateway payloads.
+- [ ] APEX and ChartAnalyzer pass consumer conformance and integration tests.
+- [ ] All component CI checks are green on the exact pinned commits.
+- [ ] SQLite restore drill passes in isolated staging and application-level validation.
+- [ ] Windows primary / Android failover drills pass with split-brain and recovery tests.
+- [ ] Secrets and runtime data are absent from Git.
+- [ ] DRY_RUN, risk authorization disabled, order submission disabled and Kill Switch are verified.
+- [ ] ChartAnalyzer consolidation is reviewed and approved independently.
+
+Until all relevant gates have evidence, the source bundle is reproducible but not certified for unattended production trading.

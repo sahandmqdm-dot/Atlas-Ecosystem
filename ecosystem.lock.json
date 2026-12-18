@@ -2,12 +2,15 @@
   "manifest_version": 1,
   "bundle_name": "Atlas Ecosystem",
   "snapshot_date": "2026-12-18",
-  "snapshot_status": "Atlas-market-context-API-merged-and-pinned; ChartAnalyzer-consolidation-and-command-center-pending",
+  "snapshot_status": "five-repository-source-bundle-pinned; Atlas-provider-route-correction-PR-8-in-CI; ChartAnalyzer-consolidation-and-QuantCommandCenter-pending",
   "architecture": {
     "system_of_record": "AtlasTrading",
     "market_data_authority": "AtlasTrading",
     "shared_contracts": "Trading-Market-Data-Contracts",
-    "consumers": ["APEX-Quant", "ChartAnalyzer"],
+    "consumers": [
+      "APEX-Quant",
+      "ChartAnalyzer"
+    ],
     "policy": "Downstream projects consume Atlas contracts and must not create competing canonical market-data collectors."
   },
   "repositories": {
@@ -51,6 +54,13 @@
   },
   "open_work_excluded": [
     {
+      "repository": "sahandmqdm-dot/AtlasTrading",
+      "pull_request": 8,
+      "url": "https://github.com/sahandmqdm-dot/AtlasTrading/pull/8",
+      "status": "open-CI-validation-provider-route-contract",
+      "included": false
+    },
+    {
       "repository": "sahandmqdm-dot/ChartAnalyzer",
       "pull_request": 84,
       "url": "https://github.com/sahandmqdm-dot/ChartAnalyzer/pull/84",
@@ -87,11 +97,12 @@
     "ffe_local_tests": "68-passed",
     "ffe_ci": "success",
     "atlas_pr_6_head_ci": "success",
-    "atlas_post_merge_ci": "in-progress",
-    "umbrella_ci": "success-after-manifest-sync-PR-3",
+    "atlas_post_merge_ci": "success",
+    "umbrella_ci": "success-after-Atlas-market-context-pin",
     "clean_machine_restore": "not_tested",
     "database_restore": "not_tested",
-    "local_workspace_parity": "not_certified"
+    "local_workspace_parity": "not_certified",
+    "atlas_pr_8_ci": "in-progress"
   },
   "merged_work": [
     {

@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "bundle_name": "Atlas Ecosystem",
   "snapshot_date": "2026-12-18",
-  "snapshot_status": "core-repositories-contracts-and-research-engine-pinned; command-center-and-runtime-data-pending",
+  "snapshot_status": "core-repositories-pinned; Atlas-market-context-PR-validation-in-progress; command-center-and-runtime-data-pending",
   "architecture": {
     "system_of_record": "AtlasTrading",
     "market_data_authority": "AtlasTrading",
@@ -57,7 +57,7 @@
       "repository": "sahandmqdm-dot/AtlasTrading",
       "pull_request": 6,
       "url": "https://github.com/sahandmqdm-dot/AtlasTrading/pull/6",
-      "status": "open",
+      "status": "open-validation-in-progress",
       "included": false
     },
     {
@@ -95,9 +95,9 @@
     "contracts_local_tests": "12-passed",
     "contracts_ci": "success",
     "ffe_local_tests": "68-passed",
-    "ffe_ci": "queued-at-snapshot",
-    "atlas_apex_chart_main_ci": "previously-successful",
-    "umbrella_ci": "success-before-current-update",
+    "ffe_ci": "success",
+    "atlas_pr_6_head_ci": "in-progress-after-provider-route-correction",
+    "umbrella_ci": "success-after-SQLite-recovery-merge",
     "clean_machine_restore": "not_tested",
     "database_restore": "not_tested",
     "local_workspace_parity": "not_certified"
@@ -110,6 +110,14 @@
       "title": "docs: add ecosystem migration and recovery runbook",
       "merged_at": "2026-12-18",
       "included_in_atlas_main": true
+    },
+    {
+      "repository": "sahandmqdm-dot/Atlas-Ecosystem",
+      "pull_request": 2,
+      "merge_commit": "8b4ae638662949178fade1e4b8c5ce64962fa66a",
+      "title": "fix: add safe SQLite backup and restore tooling",
+      "merged_at": "2026-12-18",
+      "included_in_umbrella_main": true
     }
   ]
 }

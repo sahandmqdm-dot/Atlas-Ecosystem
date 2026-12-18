@@ -2,10 +2,11 @@
   "manifest_version": 1,
   "bundle_name": "Atlas Ecosystem",
   "snapshot_date": "2026-12-18",
-  "snapshot_status": "pinned-github-baseline; local-only-components-and-runtime-data-pending",
+  "snapshot_status": "core-repositories-and-draft-contracts-pinned; research-and-runtime-components-pending",
   "architecture": {
     "system_of_record": "AtlasTrading",
     "market_data_authority": "AtlasTrading",
+    "shared_contracts": "Trading-Market-Data-Contracts",
     "consumers": [
       "APEX-Quant",
       "ChartAnalyzer"
@@ -33,6 +34,14 @@
       "visibility": "public",
       "branch": "main",
       "ref": "a55345af5e526ef504b641a70921d9f134f77d85"
+    },
+    "contracts": {
+      "repository": "sahandmqdm-dot/Trading-Market-Data-Contracts",
+      "path": "modules/Trading-Market-Data-Contracts",
+      "visibility": "private",
+      "branch": "main",
+      "ref": "94d7155d4597f8900b6e7736454e5e26a35e5199",
+      "status": "draft-not-yet-validated-against-live-atlas-and-consumers"
     }
   },
   "open_work_excluded": [
@@ -60,19 +69,14 @@
   ],
   "local_components_pending": [
     {
-      "name": "Trading-Market-Data-Contracts",
-      "path": "F:/TradingProjects/Trading-Market-Data-Contracts",
-      "state": "14-untracked-draft-files; schema validation required"
-    },
-    {
       "name": "FuturesForecastEngine",
       "path": "F:/TradingProjects/FuturesForecastEngine",
-      "state": "no-git; research source and SQLite/CSV data separation required"
+      "state": "68-local-tests-passed; source/data separation and reproducible dependency manifest required"
     },
     {
       "name": "QuantCommandCenter",
       "path": "F:/TradingProjects/QuantCommandCenter",
-      "state": "no-git; security and runtime/backup exclusion audit required"
+      "state": "20-local-tests-passed; source/runtime/backup separation and security review required"
     },
     {
       "name": "AtlasTrading-MobileBase",
@@ -91,9 +95,11 @@
     "binance": "excluded"
   },
   "certification": {
-    "submodule_pins": "to-be-verified-by-script",
-    "component_main_ci": "previously successful on all three repos",
-    "umbrella_ci": "not yet configured",
+    "core_submodule_pins": "verified-on-clean-recursive-clone",
+    "contracts_local_tests": "12-passed",
+    "contracts_ci": "queued-at-snapshot",
+    "atlas_apex_chart_main_ci": "previously-successful",
+    "umbrella_ci": "success",
     "clean_machine_restore": "not_tested",
     "database_restore": "not_tested",
     "local_workspace_parity": "not_certified"

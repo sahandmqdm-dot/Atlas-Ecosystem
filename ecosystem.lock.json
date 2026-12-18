@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "bundle_name": "Atlas Ecosystem",
   "snapshot_date": "2026-12-18",
-  "snapshot_status": "core-repositories-and-draft-contracts-pinned; research-and-runtime-components-pending",
+  "snapshot_status": "core-repositories-contracts-and-research-engine-pinned; command-center-and-runtime-data-pending",
   "architecture": {
     "system_of_record": "AtlasTrading",
     "market_data_authority": "AtlasTrading",
@@ -42,6 +42,14 @@
       "branch": "main",
       "ref": "94d7155d4597f8900b6e7736454e5e26a35e5199",
       "status": "draft-not-yet-validated-against-live-atlas-and-consumers"
+    },
+    "futures_forecast_engine": {
+      "repository": "sahandmqdm-dot/FuturesForecastEngine",
+      "path": "modules/FuturesForecastEngine",
+      "visibility": "private",
+      "branch": "main",
+      "ref": "31c0d1771149684f25bb70f1ea8b5560b2f082c8",
+      "status": "research-only-no-demonstrated-edge-no-execution-authority"
     }
   },
   "open_work_excluded": [
@@ -69,11 +77,6 @@
   ],
   "local_components_pending": [
     {
-      "name": "FuturesForecastEngine",
-      "path": "F:/TradingProjects/FuturesForecastEngine",
-      "state": "68-local-tests-passed; source/data separation and reproducible dependency manifest required"
-    },
-    {
       "name": "QuantCommandCenter",
       "path": "F:/TradingProjects/QuantCommandCenter",
       "state": "20-local-tests-passed; source/runtime/backup separation and security review required"
@@ -95,11 +98,13 @@
     "binance": "excluded"
   },
   "certification": {
-    "core_submodule_pins": "verified-on-clean-recursive-clone",
+    "core_submodule_pins": "verified-on-clean-recursive-clone-before-current-update",
     "contracts_local_tests": "12-passed",
-    "contracts_ci": "queued-at-snapshot",
+    "contracts_ci": "success",
+    "ffe_local_tests": "68-passed",
+    "ffe_ci": "queued-at-snapshot",
     "atlas_apex_chart_main_ci": "previously-successful",
-    "umbrella_ci": "success",
+    "umbrella_ci": "success-before-current-update",
     "clean_machine_restore": "not_tested",
     "database_restore": "not_tested",
     "local_workspace_parity": "not_certified"

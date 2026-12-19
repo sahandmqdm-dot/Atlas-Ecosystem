@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "bundle_name": "Atlas Ecosystem",
   "snapshot_date": "2026-12-19",
-  "snapshot_status": "Bybit-linear-level50-WebSocket-collector-reconstruction-journal-and-central-Clock-Authority-PIT-gate-added;strategy-specific-consensus-risk-consumer-pending;Bitget-orderbook-OKX-WS-Nobitex-WS-pending",
+  "snapshot_status": "Bybit-linear-level50-WebSocket-collector-reconstruction-journal-central-Clock-Authority-PIT-gate-and-strategy-required-orderbook-consensus-veto-integrated;separate-FuturesRiskEngine-and-execution-consumer-pending;Bitget-orderbook-OKX-WS-Nobitex-WS-pending",
   "architecture": {
     "system_of_record": "AtlasTrading",
     "market_data_authority": "AtlasTrading",
@@ -19,7 +19,7 @@
       "path": "modules/AtlasTrading",
       "visibility": "public",
       "branch": "main",
-      "ref": "7019c758025e17f838036da0f2259cdb423d4a3c"
+      "ref": "73cdd08e4b7b8e8e38db56ea86c78c5c5d8dd1c9"
     },
     "apex": {
       "repository": "sahandmqdm-dot/APEX-Quant",
@@ -99,21 +99,22 @@
     "apex_ci": "success",
     "chart_analyzer_ci": "tests-security-and-regression-success",
     "chart_analyzer_advisory_static_analysis": "failure-nonblocking-existing-main-branch",
-    "atlas_local_tests": "1052-passed-after-Bybit-orderbook-collector-and-PIT-gate",
+    "atlas_local_tests": "1062-passed-after-strategy-required-orderbook-evidence-veto",
     "apex_local_tests": "399-passed-1-skipped-11-subtests",
     "chart_analyzer_local_tests": "754-passed-2-skipped-1-warning",
     "public_trade_live_smoke": "Bybit-PASS;Bitget-PASS;Nobitex-fetched-but-PIT-blocked-no-native-trade-ID;OKX-Cloudflare-denied",
     "order_book_integrity": "Bybit-V5-linear-depth50-WebSocket-snapshot-delta-reconstruction-and-append-only-journal-tested;u-update-ID-continuity;seq-cross-sequence-only;disconnect-and-stop-invalidate-book;Bitget-OKX-Nobitex-orderbook-clients-pending",
     "changed_trade_orderbook_ruff": "success",
     "root_local_tests": "6-passed",
-    "atlas_current_commit_ci": "pending-after-7019c75",
+    "atlas_current_commit_ci": "pending-after-73cdd08",
     "apex_current_commit_ci": "success",
     "chart_analyzer_current_commit_ci": "success",
     "contracts_current_commit_ci": "success",
     "public_trade_websocket_live_smoke": "Bybit-BTCUSDT-12s-63-messages-188-trades-0-blocked;Bitget-BTCUSDT-10s-116-messages-216-trades-0-blocked",
     "public_trade_websocket_ruff": "success",
-    "order_book_pit_gate": "combined-Clock-Authority-and-orderbook-sequence-freshness-full-current-session-payload-hash-gate;read-only-API-endpoint;strategy-specific-Consensus-and-Risk-consumer-pending",
-    "bybit_orderbook_live_smoke": "BTCUSDT-linear-depth50-8s-220-messages-1-snapshot-219-deltas-220-accepted-0-rejected-0-reconnects;222-journal-events;graceful-stop-WAITING_FOR_SNAPSHOT;temporary-SQLite-only"
+    "order_book_pit_gate": "combined-Clock-Authority-and-orderbook-sequence-freshness-full-current-session-payload-hash-gate;read-only-API-endpoint;strategy-required-orderbook-gate-now-vetoes-orchestrator-and-final-adjudicator-and-suppresses-signal-scenarios;separate-FuturesRiskEngine-execution-consumer-pending",
+    "bybit_orderbook_live_smoke": "BTCUSDT-linear-depth50-8s-220-messages-1-snapshot-219-deltas-220-accepted-0-rejected-0-reconnects;222-journal-events;graceful-stop-WAITING_FOR_SNAPSHOT;temporary-SQLite-only",
+    "strategy_required_orderbook_gate": "analyze_candles(required_evidence=(order_book,),order_book_gate=...);mismatch-missing-stale-or-hash-invalid-evidence-hard-veto;non-requiring-strategies-unaffected"
   },
   "merged_work": [
     {

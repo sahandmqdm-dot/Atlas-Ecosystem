@@ -19,7 +19,7 @@
       "path": "modules/AtlasTrading",
       "visibility": "public",
       "branch": "main",
-      "ref": "34376fc5457c2af54db897914c68b1cc321b9c52"
+      "ref": "0753aa617ed129cb4b8f76145d9b8fb31b0162e7"
     },
     "apex": {
       "repository": "sahandmqdm-dot/APEX-Quant",
@@ -99,20 +99,20 @@
     "apex_ci": "success",
     "chart_analyzer_ci": "tests-security-and-regression-success",
     "chart_analyzer_advisory_static_analysis": "failure-nonblocking-existing-main-branch",
-    "atlas_local_tests": "1064-passed-after-independent-orderbook-journal-replay-and-analysis-engine-gate",
+    "atlas_local_tests": "1065-passed-after-raw-cts-to-observed-time-integrity-check",
     "apex_local_tests": "399-passed-1-skipped-11-subtests",
     "chart_analyzer_local_tests": "754-passed-2-skipped-1-warning",
     "public_trade_live_smoke": "Bybit-PASS;Bitget-PASS;Nobitex-fetched-but-PIT-blocked-no-native-trade-ID;OKX-Cloudflare-denied",
     "order_book_integrity": "Bybit-V5-linear-depth50-WebSocket-snapshot-delta-reconstruction-and-append-only-journal-tested;u-update-ID-continuity;seq-cross-sequence-only;disconnect-and-stop-invalidate-book;Bitget-OKX-Nobitex-orderbook-clients-pending",
     "changed_trade_orderbook_ruff": "success",
     "root_local_tests": "6-passed",
-    "atlas_current_commit_ci": "pending-after-34376fc",
+    "atlas_current_commit_ci": "pending-after-0753aa6",
     "apex_current_commit_ci": "success",
     "chart_analyzer_current_commit_ci": "success",
     "contracts_current_commit_ci": "success",
     "public_trade_websocket_live_smoke": "Bybit-BTCUSDT-12s-63-messages-188-trades-0-blocked;Bitget-BTCUSDT-10s-116-messages-216-trades-0-blocked",
     "public_trade_websocket_ruff": "success",
-    "order_book_pit_gate": "combined-Clock-Authority-and-orderbook-sequence-freshness-gate;streams-current-session-events;verifies-every-raw-hash-and-replays-Bybit-u-chain-against-payload-and-stored-metadata;read-only-API-endpoint",
+    "order_book_pit_gate": "combined-Clock-Authority-and-orderbook-sequence-freshness-gate;streams-current-session-events;verifies-every-raw-hash;replays-Bybit-u-chain-against-payload-and-stored-metadata;verifies-observed_at-against-raw-cts;read-only-API-endpoint",
     "bybit_orderbook_live_smoke": "BTCUSDT-linear-depth50-8s-220-messages-1-snapshot-219-deltas-220-accepted-0-rejected-0-reconnects;222-journal-events;graceful-stop-WAITING_FOR_SNAPSHOT;temporary-SQLite-only",
     "strategy_required_orderbook_gate": "analyze_candles(required_evidence=(order_book,),order_book_gate=...);missing-stale-mismatched-or-hash-invalid-evidence-hard-vetoes-orchestrator-and-final-adjudicator;blocks-directional-signal-and-scenarios;non-requiring-strategies-unaffected;gate-evaluator-to-engine-end-to-end-test-passed"
   },

@@ -106,7 +106,7 @@
     "order_book_integrity": "Bybit-V5-linear-depth50-WebSocket-snapshot-delta-reconstruction-and-append-only-journal-tested;u-update-ID-continuity;seq-cross-sequence-only;disconnect-and-stop-invalidate-book;Bitget-OKX-Nobitex-orderbook-clients-pending",
     "changed_trade_orderbook_ruff": "success",
     "root_local_tests": "6-passed",
-    "atlas_current_commit_ci": "pending-after-1387aa0",
+    "atlas_current_commit_ci": "success-after-1387aa0;Atlas-CI-and-Python-quality;1067-tests",
     "apex_current_commit_ci": "success",
     "chart_analyzer_current_commit_ci": "success",
     "contracts_current_commit_ci": "success",

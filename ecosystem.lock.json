@@ -106,7 +106,7 @@
     "order_book_integrity": "append-only-journal-and-normalized-delta-reconstructor-tested;Bybit-orderbook-websocket-parser-added;consumer-and-central-pit-gate-integration-pending",
     "changed_trade_orderbook_ruff": "success",
     "root_local_tests": "6-passed",
-    "atlas_current_commit_ci": "pending-after-cb06e57",
+    "atlas_current_commit_ci": "success-after-cb06e57;Atlas-CI-and-Python-quality",
     "apex_current_commit_ci": "success",
     "chart_analyzer_current_commit_ci": "success",
     "contracts_current_commit_ci": "success",

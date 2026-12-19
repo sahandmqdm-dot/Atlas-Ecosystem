@@ -109,8 +109,7 @@
     "atlas_current_commit_ci": "success",
     "apex_current_commit_ci": "success",
     "chart_analyzer_current_commit_ci": "success",
-    "contracts_current_commit_ci": "success",
-    "umbrella_latest_verified_commit": "1a32d84d0439fe671de5b3ab200301a16752f852:success"
+    "contracts_current_commit_ci": "success"
   },
   "merged_work": [
     {

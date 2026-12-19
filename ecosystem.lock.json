@@ -1,8 +1,8 @@
 {
   "manifest_version": 1,
   "bundle_name": "Atlas Ecosystem",
-  "snapshot_date": "2026-12-18",
-  "snapshot_status": "five-repository-source-bundle-pinned; Atlas-provider-route-correction-merged; local-command-center-and-ChartAnalyzer-consolidation-pending",
+  "snapshot_date": "2026-12-19",
+  "snapshot_status": "core-repositories-updated; clock-authority-and-market-data-integrity-committed; provider-specific-websocket-clients-pending; OKX-regional-access-and-Nobitex-trade-ID-limitations-recorded",
   "architecture": {
     "system_of_record": "AtlasTrading",
     "market_data_authority": "AtlasTrading",
@@ -19,29 +19,29 @@
       "path": "modules/AtlasTrading",
       "visibility": "public",
       "branch": "main",
-      "ref": "697d003100ffef01f7a8a3ce46cbb8c352131fd3"
+      "ref": "4c9e30c7bb87f3536714e959f4a4b38aad6603a2"
     },
     "apex": {
       "repository": "sahandmqdm-dot/APEX-Quant",
       "path": "modules/APEX-Quant",
       "visibility": "private",
       "branch": "main",
-      "ref": "253f0d1ca373322d4494fb88f26c0735a8bf4466"
+      "ref": "eafe9f5ab0b20e54f909c508f486e51b643bd0f6"
     },
     "chart_analyzer": {
       "repository": "sahandmqdm-dot/ChartAnalyzer",
       "path": "modules/ChartAnalyzer",
       "visibility": "public",
       "branch": "main",
-      "ref": "a55345af5e526ef504b641a70921d9f134f77d85"
+      "ref": "7748792a67568d34d9584d03cf528cfdf8a95ac5"
     },
     "contracts": {
       "repository": "sahandmqdm-dot/Trading-Market-Data-Contracts",
       "path": "modules/Trading-Market-Data-Contracts",
       "visibility": "private",
       "branch": "main",
-      "ref": "94d7155d4597f8900b6e7736454e5e26a35e5199",
-      "status": "draft-not-yet-validated-against-live-atlas-and-consumers"
+      "ref": "dc0a749580d92fd2426c89a9912a2b1c11982e8a",
+      "status": "trade-event-schema-v1-added; schema-tests-passed; live-provider-conformance-and-consumer-gates-pending"
     },
     "futures_forecast_engine": {
       "repository": "sahandmqdm-dot/FuturesForecastEngine",
@@ -84,21 +84,28 @@
     "binance": "excluded"
   },
   "certification": {
-    "core_submodule_pins": "AtlasTrading-main-pinned-after-PR-8-merge",
-    "contracts_local_tests": "12-passed",
+    "core_submodule_pins": "all-four-component-pins-updated-to-verified-main-commits",
+    "contracts_local_tests": "27-passed",
     "contracts_ci": "success",
     "ffe_local_tests": "68-passed",
     "ffe_ci": "success",
     "atlas_pr_6_head_ci": "success",
     "atlas_post_merge_ci": "success",
-    "umbrella_ci": "success-after-Atlas-PR-8-pin-and-readiness-docs",
+    "umbrella_ci": "pending-after-current-main-push",
     "clean_machine_restore": "not_tested",
-    "database_restore": "not_tested",
+    "database_restore": "sqlite-recovery-unit-tests-passed; production-database-restore-not-run",
     "local_workspace_parity": "not_certified",
     "atlas_pr_8_ci": "success",
     "apex_ci": "success",
     "chart_analyzer_ci": "tests-security-and-regression-success",
-    "chart_analyzer_advisory_static_analysis": "failure-nonblocking-existing-main-branch"
+    "chart_analyzer_advisory_static_analysis": "failure-nonblocking-existing-main-branch",
+    "atlas_local_tests": "1030-passed-after-rebase",
+    "apex_local_tests": "399-passed-1-skipped-11-subtests",
+    "chart_analyzer_local_tests": "754-passed-2-skipped-1-warning",
+    "public_trade_live_smoke": "Bybit-PASS;Bitget-PASS;Nobitex-fetched-but-PIT-blocked-no-native-trade-ID;OKX-Cloudflare-denied",
+    "order_book_integrity": "append-only-journal-and-normalized-delta-reconstructor-tested;provider-websocket-clients-pending",
+    "changed_trade_orderbook_ruff": "success",
+    "root_local_tests": "6-passed"
   },
   "merged_work": [
     {

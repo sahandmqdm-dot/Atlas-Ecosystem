@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "bundle_name": "Atlas Ecosystem",
   "snapshot_date": "2026-12-19",
-  "snapshot_status": "core-repositories-updated; clock-authority-and-market-data-integrity-committed; provider-specific-websocket-clients-pending; OKX-regional-access-and-Nobitex-trade-ID-limitations-recorded",
+  "snapshot_status": "public-trade-websocket-clients-added;orderbook-consumer-and-central-pit-gate-integration-pending;OKX-regional-access-and-Nobitex-trade-ID-limitations-recorded",
   "architecture": {
     "system_of_record": "AtlasTrading",
     "market_data_authority": "AtlasTrading",
@@ -19,7 +19,7 @@
       "path": "modules/AtlasTrading",
       "visibility": "public",
       "branch": "main",
-      "ref": "4c9e30c7bb87f3536714e959f4a4b38aad6603a2"
+      "ref": "834eb484f65eae48938f3e51c9d679458a948da2"
     },
     "apex": {
       "repository": "sahandmqdm-dot/APEX-Quant",
@@ -99,17 +99,19 @@
     "apex_ci": "success",
     "chart_analyzer_ci": "tests-security-and-regression-success",
     "chart_analyzer_advisory_static_analysis": "failure-nonblocking-existing-main-branch",
-    "atlas_local_tests": "1030-passed-after-rebase",
+    "atlas_local_tests": "1039-passed-after-public-websocket-ingestion",
     "apex_local_tests": "399-passed-1-skipped-11-subtests",
     "chart_analyzer_local_tests": "754-passed-2-skipped-1-warning",
     "public_trade_live_smoke": "Bybit-PASS;Bitget-PASS;Nobitex-fetched-but-PIT-blocked-no-native-trade-ID;OKX-Cloudflare-denied",
-    "order_book_integrity": "append-only-journal-and-normalized-delta-reconstructor-tested;provider-websocket-clients-pending",
+    "order_book_integrity": "append-only-journal-and-normalized-delta-reconstructor-tested;Bybit-orderbook-websocket-parser-added;consumer-and-central-pit-gate-integration-pending",
     "changed_trade_orderbook_ruff": "success",
     "root_local_tests": "6-passed",
-    "atlas_current_commit_ci": "success",
+    "atlas_current_commit_ci": "pending-after-834eb48",
     "apex_current_commit_ci": "success",
     "chart_analyzer_current_commit_ci": "success",
-    "contracts_current_commit_ci": "success"
+    "contracts_current_commit_ci": "success",
+    "public_trade_websocket_live_smoke": "Bybit-BTCUSDT-12s-63-messages-188-trades-0-blocked;Bitget-BTCUSDT-10s-116-messages-216-trades-0-blocked",
+    "public_trade_websocket_ruff": "success"
   },
   "merged_work": [
     {

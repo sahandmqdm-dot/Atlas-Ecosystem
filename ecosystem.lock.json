@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "bundle_name": "Atlas Ecosystem",
   "snapshot_date": "2026-12-30",
-  "snapshot_status": "eight-candidate-PRs-open-as-draft-and-excluded-from-release-pins;AtlasTrading-PR11-depends-on-PR10;ChartAnalyzer-PR86-depends-on-PR85;KuCoin-OI-blocked-pending-endpoint-unit-proof;production-OI-producer-deployment-and-PIT-lineage-certification-pending",
+  "snapshot_status": "AtlasTrading-PR9-10-11-12-merged-main;APEX-PR1-merged-main;ChartAnalyzer-PR85-86-merged-feature-windows-native-runtime-only;ChartAnalyzer-PR84-main-consolidation-remains-draft;release-submodule-pins-preserved;production-PIT-deployment-lineage-verification-and-certification-pending",
   "architecture": {
     "system_of_record": "AtlasTrading",
     "market_data_authority": "AtlasTrading",
@@ -59,67 +59,6 @@
       "url": "https://github.com/sahandmqdm-dot/ChartAnalyzer/pull/84",
       "status": "draft-review-required",
       "included": false
-    },
-    {
-      "repository": "sahandmqdm-dot/AtlasTrading",
-      "pull_request": 9,
-      "url": "https://github.com/sahandmqdm-dot/AtlasTrading/pull/9",
-      "status": "draft-review-required-runtime-paths-and-secret-explicit;included-false",
-      "included": false,
-      "head_commit": "dbb535401ece863d92400889375b1880cf2079c8",
-      "validation": "1423-tests-passed;Atlas-CI-success;Python-quality-success"
-    },
-    {
-      "repository": "sahandmqdm-dot/APEX-Quant",
-      "pull_request": 1,
-      "url": "https://github.com/sahandmqdm-dot/APEX-Quant/pull/1",
-      "status": "draft-review-required",
-      "included": false
-    },
-    {
-      "repository": "sahandmqdm-dot/ChartAnalyzer",
-      "pull_request": 85,
-      "url": "https://github.com/sahandmqdm-dot/ChartAnalyzer/pull/85",
-      "status": "draft;depends-on-AtlasTrading-PR10;Atlas-main-endpoint-not-merged;OI-producer-unit-conformance-pending;included-false",
-      "included": false,
-      "head_commit": "f150a0841441ecba54a44f7f8a4518fdf8f1819b",
-      "validation": "303-passed-1-skipped-7-warnings;Ruff-success;PR-CI-success;push-CI-success;native-symbol-alias-tests-added"
-    },
-    {
-      "repository": "sahandmqdm-dot/ChartAnalyzer",
-      "pull_request": 86,
-      "url": "https://github.com/sahandmqdm-dot/ChartAnalyzer/pull/86",
-      "status": "draft;depends-on-ChartAnalyzer-PR85;provider-specific-OI-unit-contract-enforced;KuCoin-OI-blocked-pending-endpoint-unit-proof;production-producer-conformance-pending;included-false",
-      "included": false,
-      "head_commit": "51f5a1e8ef8ffa23080e6e3dd00467e1169e4469",
-      "validation": "22-passed;Ruff-success;compileall-success;Atlas-producer-source-audit-read-only;PR-CI-pending;synthetic-fixtures-only"
-    },
-    {
-      "repository": "sahandmqdm-dot/AtlasTrading",
-      "pull_request": 10,
-      "url": "https://github.com/sahandmqdm-dot/AtlasTrading/pull/10",
-      "status": "draft;authenticated-readonly-market-events-api;schema-v2-clock-evidence-id;raw-hash-and-clock-evidence-preserved;legacy-events-not-pit-candidates-without-lineage;canonical-store-contract-only;VPS-producer-conformance-pending;production-migration-pending;included-false",
-      "included": false,
-      "head_commit": "85aedb1686bd9e050cd671e1036d947fa99bbbc4",
-      "validation": "1091-passed-0-skipped-with-ChartAnalyzer-backend;focused-db-api-19-passed;cross-repo-5-of-5-providers;Ruff-compileall-diff-check-success;Atlas-CI-34-and-Python-Quality-286-green"
-    },
-    {
-      "repository": "sahandmqdm-dot/AtlasTrading",
-      "pull_request": 11,
-      "url": "https://github.com/sahandmqdm-dot/AtlasTrading/pull/11",
-      "status": "draft;depends-on-AtlasTrading-PR10-current-head;Bitget-BASE_ASSET-explicit;OKX-oiCcy-required-in-provider-and-PIT-assembler;canonical-export-binds-BASE_ASSET-unit;source-only;production-deployment-and-lineage-pending;included-false",
-      "included": false,
-      "head_commit": "6975dd24e8a6ff267528eac0a8a7d6680e797ae6",
-      "validation": "1094-passed-0-skipped-combined-with-ChartAnalyzer-backend;focused-OKX-snapshot-export-API-26-passed;focused-Bitget-OKX-provider-55-passed;Ruff-compileall-diff-check-success;no-workflow-found-for-dependent-branch"
-    },
-    {
-      "repository": "sahandmqdm-dot/AtlasTrading",
-      "pull_request": 12,
-      "url": "https://github.com/sahandmqdm-dot/AtlasTrading/pull/12",
-      "status": "draft;VPS-derived-Atlas-Edge-source;Nobitex-Margin-PIT-lineage-hardened;CI-green;production-deployment-and-certification-pending;included-false",
-      "included": false,
-      "head_commit": "25f8af9e795cc9965565d14675e5b323a488c5c1",
-      "validation": "147-passed;Ruff-success;compileall-success;Atlas-CI-35-success;Python-quality-287-success;nonblocking-Chrony-clock-test;source-only-no-production-mutation"
     }
   ],
   "local_components_pending": [
@@ -145,7 +84,7 @@
     "binance": "excluded"
   },
   "certification": {
-    "core_submodule_pins": "all-four-component-pins-updated-to-verified-main-commits",
+    "core_submodule_pins": "previous-certified-submodule-pins-preserved;AtlasTrading-and-APEX-main-advanced-after-PR-merges-but-pins-not-advanced;ChartAnalyzer-PR85-86-merged-only-to-feature-windows-native-runtime;PR84-main-consolidation-still-unreviewed",
     "contracts_local_tests": "27-passed",
     "contracts_ci": "success",
     "ffe_local_tests": "68-passed",
@@ -167,39 +106,41 @@
     "order_book_integrity": "Bybit-V5-linear-depth50-WebSocket-snapshot-delta-reconstruction-and-append-only-journal-tested;u-update-ID-continuity;seq-cross-sequence-only;disconnect-and-stop-invalidate-book;Bitget-OKX-Nobitex-orderbook-clients-pending",
     "changed_trade_orderbook_ruff": "success",
     "root_local_tests": "6-passed",
-    "atlas_current_commit_ci": "success-after-1387aa0;Atlas-CI-and-Python-quality;1067-tests",
-    "apex_current_commit_ci": "success",
-    "chart_analyzer_current_commit_ci": "success",
+    "atlas_current_commit_ci": "Atlas-PR9-10-11-12-merged-main;Atlas-CI-42-and-Python-quality-294-success",
+    "apex_current_commit_ci": "APEX-PR1-merged-main;APEX-CI-10-success",
+    "chart_analyzer_current_commit_ci": "PR85-and-PR86-combined-feature-branch-CI-1412-and-1413-success;not-merged-to-main",
     "contracts_current_commit_ci": "success",
     "public_trade_websocket_live_smoke": "Bybit-BTCUSDT-12s-63-messages-188-trades-0-blocked;Bitget-BTCUSDT-10s-116-messages-216-trades-0-blocked",
     "public_trade_websocket_ruff": "success",
     "order_book_pit_gate": "combined-Clock-Authority-and-orderbook-sequence-freshness-gate;streams-current-session-events;verifies-every-raw-hash;replays-Bybit-u-chain-against-payload-and-stored-metadata;verifies-observed_at-against-raw-cts;stale-duplicates-ignored-gaps-blocked;read-only-API-endpoint",
     "bybit_orderbook_live_smoke": "BTCUSDT-linear-depth50-8s-220-messages-1-snapshot-219-deltas-220-accepted-0-rejected-0-reconnects;222-journal-events;graceful-stop-WAITING_FOR_SNAPSHOT;temporary-SQLite-only",
     "strategy_required_orderbook_gate": "analyze_candles(required_evidence=(order_book,),order_book_gate=...);missing-stale-mismatched-or-hash-invalid-evidence-hard-vetoes-orchestrator-and-final-adjudicator;blocks-directional-signal-and-scenarios;non-requiring-strategies-unaffected;gate-evaluator-to-engine-end-to-end-test-passed",
-    "atlas_margin_pr_9_tests": "1423-passed-3-warnings;full-worktree-suite;DB-paths-explicit;fixed-dashboard-secret-removed;six-Nobitex-IRT-margin-symbols",
-    "apex_pr_1_tests": "404-passed-1-skipped-11-subtests;full-suite-after-rebase-on-main;PR-draft",
-    "chart_analyzer_pr_85_tests": "303-passed-1-skipped-7-warnings;full-backend-suite;Ruff-success;native-OKX-KuCoin-Gate-MEXC-symbol-normalization-tested;OI-units-required-explicitly",
+    "atlas_margin_pr_9_tests": "1423-passed-3-warnings;paper-only-margin-dashboard;explicit-db-paths;required-env-storage-secret;six-Nobitex-margin-symbols",
+    "apex_pr_1_tests": "404-passed-1-skipped-11-subtests;merged-main;Atlas-six-symbol-universe-enforced;Binance-excluded",
+    "chart_analyzer_pr_85_tests": "307-passed-1-skipped-7-warnings;combined-PR85-86-backend-suite;Ruff-success;compileall-success",
     "atlas_margin_pr_9_ci": "Atlas-CI-success;Python-quality-success",
-    "chart_analyzer_pr_85_ci": "pull-request-CI-success-run-1405;push-CI-success-run-1404",
+    "chart_analyzer_pr_85_ci": "ChartAnalyzer-CI-1412-push-success;CI-1413-pull-request-success",
     "chart_analyzer_pr_85_upstream_contract_gate": "Atlas-producers-must-emit-provider-compatible-open_interest_unit;CONTRACTS-requires-verified-contract_size_base;OKX-oiCcy-only;fail-closed-until-production-conformance-is-verified",
-    "atlas_to_chartanalyzer_integration": "LOCAL_TEMP_SQLITE_PASS_5_OF_5;synthetic-fixtures-include-explicit-BASE_ASSET-OI-unit;published-main-integration-awaits-Atlas-PR10-merge;production-OI-producer-unit-metadata-pending",
+    "atlas_to_chartanalyzer_integration": "16-passed;Atlas-readonly-API-to-ChartAnalyzer-PR86-adapter;KuCoin-OI-rejection-expected;synthetic-Gate-MEXC-multipliers-test-only;production-provider-conformance-pending",
     "atlas_market_events_api_pr_10_tests": "1083-passed-5-skipped-1-warning;changed-file-Ruff-success;read-only-partition-and-auth-tests-passed",
     "atlas_market_events_api_pr_10_integration": "5-of-5-provider-native-symbols-and-bearer-auth-Atlas-create_app-to-ChartAnalyzer-adapter-passed-with-temporary-SQLite;opt-in-local-cross-repo-test",
     "atlas_market_events_api_pr_10_ci": "Atlas-CI-run-33-success;Python-quality-run-285-success;HTTPX-import-failure-fixed-in-19753350",
-    "chart_analyzer_pr_86_tests": "22-passed;Ruff-success;compileall-success;provider-specific-OI-unit-contract-tests;KuCoin-OI-blocked;Atlas-source-audit-found-OKX-oi-contract-fallback;synthetic-fixtures-only",
-    "chart_analyzer_pr_86_ci": "ChartAnalyzer-CI-run-1411-success;frontend-and-backend-jobs",
+    "chart_analyzer_pr_86_tests": "22-passed;provider-specific-OI-unit-contract;KuCoin-OI-fail-closed;Ruff-success;compileall-success",
+    "chart_analyzer_pr_86_ci": "ChartAnalyzer-CI-1411-success;merged-into-PR85-head",
     "atlas_oi_producer_source_audit": "Bitget-holdingAmount-base-coin-documented;OKX-oiCcy-base-currency-oi-contract-count;unsafe-fallback-removed-in-PR11;Gate-KuCoin-MEXC-dedicated-adapters-not-found-in-PR10-worktree;no-deployed-collector-modification",
-    "atlas_oi_producer_pr_11_tests": "1094-passed-0-skipped-combined-with-ChartAnalyzer-backend;focused-OKX-snapshot-export-API-26-passed;focused-Bitget-OKX-provider-55-passed;explicit-BASE_ASSET-metadata;OKX-oiCcy-only;missing-unit-export-rejected;API-route-unit-preservation",
-    "atlas_oi_producer_pr_11_ci": "no-run-found-for-dependent-non-default-base;combined-local-suite-1094-passed-0-skipped",
+    "atlas_oi_producer_pr_11_tests": "1445-passed-5-optional-skips-3-warnings;post-rebase-main-full-suite;changed-files-Ruff-success;compileall-success",
+    "atlas_oi_producer_pr_11_ci": "Atlas-CI-42-success;Python-quality-294-success",
     "ecosystem_pr_7_latest_head_ci": "Ecosystem-manifest-validation-run-63-success",
     "atlas_oi_snapshot_path_audit": "OKXSnapshotAssembler-prior-oiCcy-to-oi-fallback-fixed;FuturesSnapshot-open_interest_unit-added;EvidenceExporter-requires-BASE_ASSET-and-hashes-unit-in-canonical-payload;missing-oiCcy-fails-closed",
-    "atlas_market_events_pr_10_tests": "1091-passed-0-skipped-with-ChartAnalyzer-backend;focused-db-api-19-passed;cross-repo-5-of-5-providers",
+    "atlas_market_events_pr_10_tests": "1442-passed-5-optional-skips-3-warnings;post-rebase-full-suite;cross-repo-integration-16-passed",
     "atlas_market_events_pr_10_schema": "schema-v2-additive-clock_authority_evidence_id;direct-and-batch-writers-preserve-raw_payload_hash-and-clock_authority_evidence_id;API-returns-both;legacy-missing-lineage-not-pit-candidate",
-    "atlas_market_events_pr_10_ci": "Atlas-CI-34-success;Python-Quality-286-success",
+    "atlas_market_events_pr_10_ci": "Atlas-CI-37-success;Python-quality-289-success",
     "atlas_edge_producer_audit": "VPS-source-copied-read-only;Nobitex-Margin6-producer-lineage-hardened-in-AtlasTrading-PR12;raw-hash-is-canonical-JSON-of-decoded-provider-object-not-wire-bytes;Chrony-evidence-sampled-asynchronously;legacy-rows-remain-unhashed;no-production-deployment-or-DB-migration;PIT-certification-blocked-pending-deployment-and-lineage-observation",
     "atlas_market_events_pr_10_scope": "canonical-Windows-store-schema-and-read-API-contract-only;does-not-prove-VPS-producer-conformance-or-production-migration",
-    "atlas_edge_pr_12_tests": "147-passed;Ruff-success;compileall-success;nonblocking-Chrony-clock-test;producer-storage-migration-exporter-regressions",
-    "atlas_edge_pr_12_ci": "Atlas-CI-run-35-success;Python-quality-run-287-success"
+    "atlas_edge_pr_12_tests": "147-passed-after-rebase-onto-latest-main;Ruff-success;compileall-success;diff-check-success",
+    "atlas_edge_pr_12_ci": "Atlas-CI-38-and-Python-quality-290-success-on-pre-rebase-identical-tree;post-rebase-local-full-suite-147-passed",
+    "atlas_pr_9_head_ci": "merged-main;Atlas-CI-31-success;Python-quality-283-success",
+    "atlas_market_events_pr_10_integration": "16-passed;Bitget-Gate-MEXC-OKX-contracts-tested;KuCoin-symbol-normalization-supported-but-OI-fails-closed;Gate-MEXC-contract-multiplier-fixtures-synthetic-only"
   },
   "merged_work": [
     {
@@ -233,6 +174,64 @@
       "title": "fix(api): distinguish Ramzinex market-pairs snapshot route",
       "merged_at": "2026-12-18",
       "included_in_atlas_main": true
+    },
+    {
+      "repository": "sahandmqdm-dot/AtlasTrading",
+      "pull_request": 9,
+      "merge_commit": "abf9d2113854ddb2550632da0f983b650bd9aa17",
+      "title": "feat(atlas): add paper-only margin intelligence dashboard",
+      "merged_at": "2026-12-30",
+      "included_in_atlas_main": true
+    },
+    {
+      "repository": "sahandmqdm-dot/AtlasTrading",
+      "pull_request": 10,
+      "merge_commit": "c60615a9f768e06bf11c69d1aad778a24b5e66ec",
+      "title": "feat(api): expose canonical Atlas market events read endpoint",
+      "merged_at": "2026-12-30",
+      "included_in_atlas_main": true
+    },
+    {
+      "repository": "sahandmqdm-dot/AtlasTrading",
+      "pull_request": 12,
+      "merge_commit": "672c3497da1617bca8c6b85061760352eb9b9614",
+      "title": "feat(atlas-edge): enforce Nobitex Margin PIT lineage",
+      "merged_at": "2026-12-30",
+      "included_in_atlas_main": true
+    },
+    {
+      "repository": "sahandmqdm-dot/AtlasTrading",
+      "pull_request": 11,
+      "merge_commit": "17b9365cf1791169c41191534a58c8c7fe683ee7",
+      "title": "fix(atlas): publish explicit provider OI unit metadata",
+      "merged_at": "2026-12-30",
+      "included_in_atlas_main": true
+    },
+    {
+      "repository": "sahandmqdm-dot/APEX-Quant",
+      "pull_request": 1,
+      "merge_commit": "155a67dfd2b6cea5afd233260282ae7f5956ebdd",
+      "title": "feat(apex): enforce active Atlas futures universe",
+      "merged_at": "2026-12-30",
+      "included_in_apex_main": true
+    },
+    {
+      "repository": "sahandmqdm-dot/ChartAnalyzer",
+      "pull_request": 86,
+      "merge_commit": "700f9a06fbcfd030eac61c624bc968876938b0ef",
+      "title": "fix(chartanalyzer): enforce provider-specific open-interest units",
+      "merged_at": "2026-12-30",
+      "target_branch": "publish/atlas-futures-scope-20261230",
+      "included_in_chartanalyzer_main": false
+    },
+    {
+      "repository": "sahandmqdm-dot/ChartAnalyzer",
+      "pull_request": 85,
+      "merge_commit": "87af64126f0756e36ada372b04927051a9fe91c0",
+      "title": "feat(chartanalyzer): enforce Atlas futures universe",
+      "merged_at": "2026-12-30",
+      "target_branch": "feature/windows-native-runtime",
+      "included_in_chartanalyzer_main": false
     }
   ]
 }

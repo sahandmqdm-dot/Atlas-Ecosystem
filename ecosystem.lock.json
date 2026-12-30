@@ -89,10 +89,10 @@
       "repository": "sahandmqdm-dot/AtlasTrading",
       "pull_request": 10,
       "url": "https://github.com/sahandmqdm-dot/AtlasTrading/pull/10",
-      "status": "draft;CI-not-yet-reported;review-required;OI-producer-unit-conformance-pending;included-false",
+      "status": "draft;Atlas-CI-and-Python-quality-rerunning-after-httpx-test-dependency-fix;review-required;OI-producer-unit-conformance-pending;included-false",
       "included": false,
-      "head_commit": "b59b184db5b16636cdb3593d41555a5a0447484a",
-      "validation": "1083-passed-5-skipped-1-warning;changed-file-Ruff-success;cross-repo-Atlas-to-ChartAnalyzer-5-of-5-provider-integration-passed;CI-not-yet-reported"
+      "head_commit": "19753350aac34f04ad8e2ee8c662845322af6941",
+      "validation": "1083-passed-5-skipped;changed-file-Ruff-success;cross-repo-integration-5-of-5;Atlas-CI-run-33-pending;Python-quality-run-285-pending"
     }
   ],
   "local_components_pending": [
@@ -158,7 +158,7 @@
     "atlas_to_chartanalyzer_integration": "LOCAL_TEMP_DB_PASS_5_OF_5;published-main-integration-awaits-Atlas-PR10-review-and-merge;OI-producer-unit-metadata-still-pending",
     "atlas_market_events_api_pr_10_tests": "1083-passed-5-skipped-1-warning;changed-file-Ruff-success;read-only-partition-and-auth-tests-passed",
     "atlas_market_events_api_pr_10_integration": "5-of-5-provider-native-symbols-and-bearer-auth-Atlas-create_app-to-ChartAnalyzer-adapter-passed-with-temporary-SQLite;opt-in-local-cross-repo-test",
-    "atlas_market_events_api_pr_10_ci": "not-yet-reported-by-GitHub"
+    "atlas_market_events_api_pr_10_ci": "Atlas-CI-run-33-queued;Python-quality-run-285-in-progress-after-fix;previous-CI-run-32-failed-only-test-collection-httpx-import-and-is-superseded"
   },
   "merged_work": [
     {

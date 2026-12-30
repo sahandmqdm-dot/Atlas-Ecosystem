@@ -91,8 +91,8 @@
       "url": "https://github.com/sahandmqdm-dot/ChartAnalyzer/pull/86",
       "status": "draft;depends-on-ChartAnalyzer-PR85;provider-specific-OI-unit-contract-enforced;KuCoin-OI-blocked-pending-endpoint-unit-proof;production-producer-conformance-pending;included-false",
       "included": false,
-      "head_commit": "f5ae22e800268eba1c3133985ba866048d87fed8",
-      "validation": "22-passed;Ruff-success;compileall-success;PR-CI-pending;synthetic-fixtures-only"
+      "head_commit": "51f5a1e8ef8ffa23080e6e3dd00467e1169e4469",
+      "validation": "22-passed;Ruff-success;compileall-success;Atlas-producer-source-audit-read-only;PR-CI-pending;synthetic-fixtures-only"
     },
     {
       "repository": "sahandmqdm-dot/AtlasTrading",
@@ -168,8 +168,9 @@
     "atlas_market_events_api_pr_10_tests": "1083-passed-5-skipped-1-warning;changed-file-Ruff-success;read-only-partition-and-auth-tests-passed",
     "atlas_market_events_api_pr_10_integration": "5-of-5-provider-native-symbols-and-bearer-auth-Atlas-create_app-to-ChartAnalyzer-adapter-passed-with-temporary-SQLite;opt-in-local-cross-repo-test",
     "atlas_market_events_api_pr_10_ci": "Atlas-CI-run-33-success;Python-quality-run-285-success;HTTPX-import-failure-fixed-in-19753350",
-    "chart_analyzer_pr_86_tests": "22-passed;Ruff-success;compileall-success;provider-specific-OI-unit-contract-tests;KuCoin-OI-blocked;synthetic-fixtures-only",
-    "chart_analyzer_pr_86_ci": "pending"
+    "chart_analyzer_pr_86_tests": "22-passed;Ruff-success;compileall-success;provider-specific-OI-unit-contract-tests;KuCoin-OI-blocked;Atlas-source-audit-found-OKX-oi-contract-fallback;synthetic-fixtures-only",
+    "chart_analyzer_pr_86_ci": "pending",
+    "atlas_oi_producer_source_audit": "Bitget-holdingAmount-base-coin-documented;OKX-oiCcy-or-oi-fallback-is-unit-unsafe;Gate-KuCoin-MEXC-dedicated-adapters-not-found-in-PR10-worktree;no-producer-modification"
   },
   "merged_work": [
     {

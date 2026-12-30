@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "bundle_name": "Atlas Ecosystem",
   "snapshot_date": "2026-12-30",
-  "snapshot_status": "five-candidate-PRs-open-as-draft-and-excluded-from-release-pins;Atlas-events-API-local-integration-pass-5-of-5-and-CI-green-but-PR10-not-merged;OI-producer-unit-conformance-and-PIT-lineage-certification-pending",
+  "snapshot_status": "six-candidate-PRs-open-as-draft-and-excluded-from-release-pins;ChartAnalyzer-PR86-depends-on-PR85;OI-provider-unit-contract-tests-green-but-production-producer-conformance-and-PIT-lineage-certification-pending",
   "architecture": {
     "system_of_record": "AtlasTrading",
     "market_data_authority": "AtlasTrading",
@@ -86,6 +86,15 @@
       "validation": "303-passed-1-skipped-7-warnings;Ruff-success;PR-CI-success;push-CI-success;native-symbol-alias-tests-added"
     },
     {
+      "repository": "sahandmqdm-dot/ChartAnalyzer",
+      "pull_request": 86,
+      "url": "https://github.com/sahandmqdm-dot/ChartAnalyzer/pull/86",
+      "status": "draft;depends-on-ChartAnalyzer-PR85;provider-specific-OI-unit-contract-enforced;production-producer-conformance-pending;included-false",
+      "included": false,
+      "head_commit": "5f0b2dfc9e3a3e7da8856c3a40eba2589341240f",
+      "validation": "23-passed;Ruff-success;compileall-success;PR-CI-pending;synthetic-fixtures-only"
+    },
+    {
       "repository": "sahandmqdm-dot/AtlasTrading",
       "pull_request": 10,
       "url": "https://github.com/sahandmqdm-dot/AtlasTrading/pull/10",
@@ -154,11 +163,13 @@
     "chart_analyzer_pr_85_tests": "303-passed-1-skipped-7-warnings;full-backend-suite;Ruff-success;native-OKX-KuCoin-Gate-MEXC-symbol-normalization-tested;OI-units-required-explicitly",
     "atlas_margin_pr_9_ci": "Atlas-CI-success;Python-quality-success",
     "chart_analyzer_pr_85_ci": "pull-request-CI-success-run-1405;push-CI-success-run-1404",
-    "chart_analyzer_pr_85_upstream_contract_gate": "Atlas-producers-must-emit-open_interest_unit-and-contract_size_base-for-CONTRACTS-before-provider-data-is-consumable;fail-closed-until-verified",
+    "chart_analyzer_pr_85_upstream_contract_gate": "Atlas-producers-must-emit-provider-compatible-open_interest_unit;CONTRACTS-requires-verified-contract_size_base;OKX-oiCcy-only;fail-closed-until-production-conformance-is-verified",
     "atlas_to_chartanalyzer_integration": "LOCAL_TEMP_SQLITE_PASS_5_OF_5;synthetic-fixtures-include-explicit-BASE_ASSET-OI-unit;published-main-integration-awaits-Atlas-PR10-merge;production-OI-producer-unit-metadata-pending",
     "atlas_market_events_api_pr_10_tests": "1083-passed-5-skipped-1-warning;changed-file-Ruff-success;read-only-partition-and-auth-tests-passed",
     "atlas_market_events_api_pr_10_integration": "5-of-5-provider-native-symbols-and-bearer-auth-Atlas-create_app-to-ChartAnalyzer-adapter-passed-with-temporary-SQLite;opt-in-local-cross-repo-test",
-    "atlas_market_events_api_pr_10_ci": "Atlas-CI-run-33-success;Python-quality-run-285-success;HTTPX-import-failure-fixed-in-19753350"
+    "atlas_market_events_api_pr_10_ci": "Atlas-CI-run-33-success;Python-quality-run-285-success;HTTPX-import-failure-fixed-in-19753350",
+    "chart_analyzer_pr_86_tests": "23-passed;Ruff-success;compileall-success;provider-specific-OI-unit-contract-tests;synthetic-fixtures-only",
+    "chart_analyzer_pr_86_ci": "pending"
   },
   "merged_work": [
     {

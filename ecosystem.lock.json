@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "bundle_name": "Atlas Ecosystem",
   "snapshot_date": "2026-12-30",
-  "snapshot_status": "four-candidate-PRs-open-as-draft-and-excluded-from-release-pins;ChartAnalyzer-adapter-tests-pass-but-Atlas-to-ChartAnalyzer-integration-blocked-until-published-Atlas-events-API-provider-map-and-OI-unit-contract;PIT-lineage-certification-fails",
+  "snapshot_status": "five-candidate-PRs-open-as-draft-and-excluded-from-release-pins;Atlas-events-API-to-ChartAnalyzer-local-integration-passed-5-of-5-but-Atlas-PR10-not-merged;OI-producer-unit-conformance-and-PIT-lineage-certification-pending",
   "architecture": {
     "system_of_record": "AtlasTrading",
     "market_data_authority": "AtlasTrading",
@@ -80,10 +80,19 @@
       "repository": "sahandmqdm-dot/ChartAnalyzer",
       "pull_request": 85,
       "url": "https://github.com/sahandmqdm-dot/ChartAnalyzer/pull/85",
-      "status": "draft;blocked-atlas-main-missing-market-events-endpoint;provider-map-mismatch-and-OI-producer-unit-conformance-pending;included-false",
+      "status": "draft;depends-on-AtlasTrading-PR10;Atlas-main-endpoint-not-merged;OI-producer-unit-conformance-pending;included-false",
       "included": false,
       "head_commit": "f150a0841441ecba54a44f7f8a4518fdf8f1819b",
       "validation": "303-passed-1-skipped-7-warnings;Ruff-success;PR-CI-success;push-CI-success;native-symbol-alias-tests-added"
+    },
+    {
+      "repository": "sahandmqdm-dot/AtlasTrading",
+      "pull_request": 10,
+      "url": "https://github.com/sahandmqdm-dot/AtlasTrading/pull/10",
+      "status": "draft;CI-not-yet-reported;review-required;OI-producer-unit-conformance-pending;included-false",
+      "included": false,
+      "head_commit": "b59b184db5b16636cdb3593d41555a5a0447484a",
+      "validation": "1083-passed-5-skipped-1-warning;changed-file-Ruff-success;cross-repo-Atlas-to-ChartAnalyzer-5-of-5-provider-integration-passed;CI-not-yet-reported"
     }
   ],
   "local_components_pending": [
@@ -146,7 +155,10 @@
     "atlas_margin_pr_9_ci": "Atlas-CI-success;Python-quality-success",
     "chart_analyzer_pr_85_ci": "pull-request-CI-success-run-1405;push-CI-success-run-1404",
     "chart_analyzer_pr_85_upstream_contract_gate": "Atlas-producers-must-emit-open_interest_unit-and-contract_size_base-for-CONTRACTS-before-provider-data-is-consumable;fail-closed-until-verified",
-    "atlas_to_chartanalyzer_integration": "BLOCKED;AtlasTrading-main-commit-d8fc0f76-does-not-register-market-data-events-route;route-exists-only-in-local-uncommitted-worktree;local-route-map-has-Bybit-and-omits-OKX;producer-OI-unit-metadata-unverified;no-live-endpoint-smoke-performed"
+    "atlas_to_chartanalyzer_integration": "LOCAL_TEMP_DB_PASS_5_OF_5;published-main-integration-awaits-Atlas-PR10-review-and-merge;OI-producer-unit-metadata-still-pending",
+    "atlas_market_events_api_pr_10_tests": "1083-passed-5-skipped-1-warning;changed-file-Ruff-success;read-only-partition-and-auth-tests-passed",
+    "atlas_market_events_api_pr_10_integration": "5-of-5-provider-native-symbols-and-bearer-auth-Atlas-create_app-to-ChartAnalyzer-adapter-passed-with-temporary-SQLite;opt-in-local-cross-repo-test",
+    "atlas_market_events_api_pr_10_ci": "not-yet-reported-by-GitHub"
   },
   "merged_work": [
     {

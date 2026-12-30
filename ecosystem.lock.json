@@ -101,16 +101,16 @@
       "status": "draft;authenticated-readonly-market-events-api;schema-v2-clock-evidence-id;raw-hash-and-clock-evidence-preserved;legacy-events-not-pit-candidates-without-lineage;source-only;production-migration-pending;included-false",
       "included": false,
       "head_commit": "85aedb1686bd9e050cd671e1036d947fa99bbbc4",
-      "validation": "1091-passed-0-skipped-with-ChartAnalyzer-backend;focused-db-api-19-passed;cross-repo-5-of-5-providers;Ruff-compileall-diff-check-success;latest-CI-not-yet-visible"
+      "validation": "1091-passed-0-skipped-with-ChartAnalyzer-backend;focused-db-api-19-passed;cross-repo-5-of-5-providers;Ruff-compileall-diff-check-success;Atlas-CI-34-and-Python-Quality-286-green"
     },
     {
       "repository": "sahandmqdm-dot/AtlasTrading",
       "pull_request": 11,
       "url": "https://github.com/sahandmqdm-dot/AtlasTrading/pull/11",
-      "status": "draft;depends-on-AtlasTrading-PR10;Bitget-BASE_ASSET-explicit;OKX-oiCcy-required-in-provider-and-PIT-assembler;canonical-export-binds-BASE_ASSET-unit;source-only;production-deployment-and-lineage-pending;included-false",
+      "status": "draft;depends-on-AtlasTrading-PR10-current-head;Bitget-BASE_ASSET-explicit;OKX-oiCcy-required-in-provider-and-PIT-assembler;canonical-export-binds-BASE_ASSET-unit;source-only;production-deployment-and-lineage-pending;included-false",
       "included": false,
-      "head_commit": "e945c7b50ae5711d307f8bccad1942add0fc6adc",
-      "validation": "1086-passed-5-skipped;focused-OKX-snapshot-export-API-26-passed;focused-Bitget-OKX-provider-55-passed;Ruff-ignore-preexisting-E501-success;compileall-success;CI-not-found-for-non-default-base"
+      "head_commit": "6975dd24e8a6ff267528eac0a8a7d6680e797ae6",
+      "validation": "1094-passed-0-skipped-combined-with-ChartAnalyzer-backend;focused-OKX-snapshot-export-API-26-passed;focused-Bitget-OKX-provider-55-passed;Ruff-compileall-diff-check-success;no-workflow-found-for-dependent-branch"
     }
   ],
   "local_components_pending": [
@@ -180,13 +180,13 @@
     "chart_analyzer_pr_86_tests": "22-passed;Ruff-success;compileall-success;provider-specific-OI-unit-contract-tests;KuCoin-OI-blocked;Atlas-source-audit-found-OKX-oi-contract-fallback;synthetic-fixtures-only",
     "chart_analyzer_pr_86_ci": "ChartAnalyzer-CI-run-1411-success;frontend-and-backend-jobs",
     "atlas_oi_producer_source_audit": "Bitget-holdingAmount-base-coin-documented;OKX-oiCcy-base-currency-oi-contract-count;unsafe-fallback-removed-in-PR11;Gate-KuCoin-MEXC-dedicated-adapters-not-found-in-PR10-worktree;no-deployed-collector-modification",
-    "atlas_oi_producer_pr_11_tests": "1086-passed-5-skipped;focused-OKX-snapshot-export-API-26-passed;focused-Bitget-OKX-provider-55-passed;explicit-BASE_ASSET-metadata;OKX-oiCcy-only;missing-unit-export-rejected;API-route-unit-preservation",
-    "atlas_oi_producer_pr_11_ci": "no-run-found-for-dependent-non-default-base;local-full-suite-1086-passed-5-skipped",
+    "atlas_oi_producer_pr_11_tests": "1094-passed-0-skipped-combined-with-ChartAnalyzer-backend;focused-OKX-snapshot-export-API-26-passed;focused-Bitget-OKX-provider-55-passed;explicit-BASE_ASSET-metadata;OKX-oiCcy-only;missing-unit-export-rejected;API-route-unit-preservation",
+    "atlas_oi_producer_pr_11_ci": "no-run-found-for-dependent-non-default-base;combined-local-suite-1094-passed-0-skipped",
     "ecosystem_pr_7_latest_head_ci": "no-run-found-for-latest-contents-API-commit;prior-manifest-validation-run-55-success-on-previous-head",
     "atlas_oi_snapshot_path_audit": "OKXSnapshotAssembler-prior-oiCcy-to-oi-fallback-fixed;FuturesSnapshot-open_interest_unit-added;EvidenceExporter-requires-BASE_ASSET-and-hashes-unit-in-canonical-payload;missing-oiCcy-fails-closed",
     "atlas_market_events_pr_10_tests": "1091-passed-0-skipped-with-ChartAnalyzer-backend;focused-db-api-19-passed;cross-repo-5-of-5-providers",
     "atlas_market_events_pr_10_schema": "schema-v2-additive-clock_authority_evidence_id;direct-and-batch-writers-preserve-raw_payload_hash-and-clock_authority_evidence_id;API-returns-both;legacy-missing-lineage-not-pit-candidate",
-    "atlas_market_events_pr_10_ci": "latest-head-85aedb1-workflow-not-yet-visible;previous-head-CI-33-and-Python-Quality-285-green"
+    "atlas_market_events_pr_10_ci": "Atlas-CI-34-success;Python-Quality-286-success"
   },
   "merged_work": [
     {

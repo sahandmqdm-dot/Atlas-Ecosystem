@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "bundle_name": "Atlas Ecosystem",
   "snapshot_date": "2026-12-30",
-  "snapshot_status": "six-candidate-PRs-open-as-draft-and-excluded-from-release-pins;ChartAnalyzer-PR86-depends-on-PR85;OI-provider-unit-contract-tests-green-but-production-producer-conformance-and-PIT-lineage-certification-pending",
+  "snapshot_status": "six-candidate-PRs-open-as-draft-and-excluded-from-release-pins;ChartAnalyzer-PR86-depends-on-PR85;KuCoin-OI-blocked-pending-endpoint-unit-proof;production-OI-producer-conformance-and-PIT-lineage-certification-pending",
   "architecture": {
     "system_of_record": "AtlasTrading",
     "market_data_authority": "AtlasTrading",
@@ -89,10 +89,10 @@
       "repository": "sahandmqdm-dot/ChartAnalyzer",
       "pull_request": 86,
       "url": "https://github.com/sahandmqdm-dot/ChartAnalyzer/pull/86",
-      "status": "draft;depends-on-ChartAnalyzer-PR85;provider-specific-OI-unit-contract-enforced;production-producer-conformance-pending;included-false",
+      "status": "draft;depends-on-ChartAnalyzer-PR85;provider-specific-OI-unit-contract-enforced;KuCoin-OI-blocked-pending-endpoint-unit-proof;production-producer-conformance-pending;included-false",
       "included": false,
-      "head_commit": "5f0b2dfc9e3a3e7da8856c3a40eba2589341240f",
-      "validation": "23-passed;Ruff-success;compileall-success;PR-CI-pending;synthetic-fixtures-only"
+      "head_commit": "f5ae22e800268eba1c3133985ba866048d87fed8",
+      "validation": "22-passed;Ruff-success;compileall-success;PR-CI-pending;synthetic-fixtures-only"
     },
     {
       "repository": "sahandmqdm-dot/AtlasTrading",
@@ -168,7 +168,7 @@
     "atlas_market_events_api_pr_10_tests": "1083-passed-5-skipped-1-warning;changed-file-Ruff-success;read-only-partition-and-auth-tests-passed",
     "atlas_market_events_api_pr_10_integration": "5-of-5-provider-native-symbols-and-bearer-auth-Atlas-create_app-to-ChartAnalyzer-adapter-passed-with-temporary-SQLite;opt-in-local-cross-repo-test",
     "atlas_market_events_api_pr_10_ci": "Atlas-CI-run-33-success;Python-quality-run-285-success;HTTPX-import-failure-fixed-in-19753350",
-    "chart_analyzer_pr_86_tests": "23-passed;Ruff-success;compileall-success;provider-specific-OI-unit-contract-tests;synthetic-fixtures-only",
+    "chart_analyzer_pr_86_tests": "22-passed;Ruff-success;compileall-success;provider-specific-OI-unit-contract-tests;KuCoin-OI-blocked;synthetic-fixtures-only",
     "chart_analyzer_pr_86_ci": "pending"
   },
   "merged_work": [

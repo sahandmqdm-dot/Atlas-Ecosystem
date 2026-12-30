@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "bundle_name": "Atlas Ecosystem",
   "snapshot_date": "2026-12-30",
-  "snapshot_status": "seven-candidate-PRs-open-as-draft-and-excluded-from-release-pins;AtlasTrading-PR11-depends-on-PR10;ChartAnalyzer-PR86-depends-on-PR85;KuCoin-OI-blocked-pending-endpoint-unit-proof;production-OI-producer-deployment-and-PIT-lineage-certification-pending",
+  "snapshot_status": "eight-candidate-PRs-open-as-draft-and-excluded-from-release-pins;AtlasTrading-PR11-depends-on-PR10;ChartAnalyzer-PR86-depends-on-PR85;KuCoin-OI-blocked-pending-endpoint-unit-proof;production-OI-producer-deployment-and-PIT-lineage-certification-pending",
   "architecture": {
     "system_of_record": "AtlasTrading",
     "market_data_authority": "AtlasTrading",
@@ -111,6 +111,15 @@
       "included": false,
       "head_commit": "6975dd24e8a6ff267528eac0a8a7d6680e797ae6",
       "validation": "1094-passed-0-skipped-combined-with-ChartAnalyzer-backend;focused-OKX-snapshot-export-API-26-passed;focused-Bitget-OKX-provider-55-passed;Ruff-compileall-diff-check-success;no-workflow-found-for-dependent-branch"
+    },
+    {
+      "repository": "sahandmqdm-dot/AtlasTrading",
+      "pull_request": 12,
+      "url": "https://github.com/sahandmqdm-dot/AtlasTrading/pull/12",
+      "status": "draft;VPS-derived-Atlas-Edge-source;Nobitex-Margin-PIT-lineage-hardened;production-deployment-and-certification-pending;included-false",
+      "included": false,
+      "head_commit": "25f8af9e795cc9965565d14675e5b323a488c5c1",
+      "validation": "147-passed;Ruff-success;compileall-success;nonblocking-Chrony-clock-test;source-only-no-production-mutation"
     }
   ],
   "local_components_pending": [
@@ -187,8 +196,10 @@
     "atlas_market_events_pr_10_tests": "1091-passed-0-skipped-with-ChartAnalyzer-backend;focused-db-api-19-passed;cross-repo-5-of-5-providers",
     "atlas_market_events_pr_10_schema": "schema-v2-additive-clock_authority_evidence_id;direct-and-batch-writers-preserve-raw_payload_hash-and-clock_authority_evidence_id;API-returns-both;legacy-missing-lineage-not-pit-candidate",
     "atlas_market_events_pr_10_ci": "Atlas-CI-34-success;Python-Quality-286-success",
-    "atlas_edge_producer_audit": "local-untracked-edge-pilot-source-only;MarketEvent-model-and-EventStore-schema-missing-raw-payload-hash-and-clock-authority-evidence-id;ClockAuthority-sample-system_clock-untrusted;Margin6-exporter-hardcodes-raw-payload-hash-rows-zero-and-does-not-require-lineage-columns;only-Gate-orderbook-pilot-event-producer-found;deployed-VPS-collector-not-identified-or-audited;PIT-certification-blocked",
-    "atlas_market_events_pr_10_scope": "canonical-Windows-store-schema-and-read-API-contract-only;does-not-prove-VPS-producer-conformance-or-production-migration"
+    "atlas_edge_producer_audit": "VPS-source-copied-read-only;Nobitex-Margin6-producer-lineage-hardened-in-AtlasTrading-PR12;raw-hash-is-canonical-JSON-of-decoded-provider-object-not-wire-bytes;Chrony-evidence-sampled-asynchronously;legacy-rows-remain-unhashed;no-production-deployment-or-DB-migration;PIT-certification-blocked-pending-deployment-and-lineage-observation",
+    "atlas_market_events_pr_10_scope": "canonical-Windows-store-schema-and-read-API-contract-only;does-not-prove-VPS-producer-conformance-or-production-migration",
+    "atlas_edge_pr_12_tests": "147-passed;Ruff-success;compileall-success;nonblocking-Chrony-clock-test;producer-storage-migration-exporter-regressions",
+    "atlas_edge_pr_12_ci": "no-run-found-for-new-source-only-branch"
   },
   "merged_work": [
     {

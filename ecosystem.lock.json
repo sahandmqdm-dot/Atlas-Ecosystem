@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "bundle_name": "Atlas Ecosystem",
   "snapshot_date": "2026-12-30",
-  "snapshot_status": "six-candidate-PRs-open-as-draft-and-excluded-from-release-pins;ChartAnalyzer-PR86-depends-on-PR85;KuCoin-OI-blocked-pending-endpoint-unit-proof;production-OI-producer-conformance-and-PIT-lineage-certification-pending",
+  "snapshot_status": "seven-candidate-PRs-open-as-draft-and-excluded-from-release-pins;AtlasTrading-PR11-depends-on-PR10;ChartAnalyzer-PR86-depends-on-PR85;KuCoin-OI-blocked-pending-endpoint-unit-proof;production-OI-producer-deployment-and-PIT-lineage-certification-pending",
   "architecture": {
     "system_of_record": "AtlasTrading",
     "market_data_authority": "AtlasTrading",
@@ -102,6 +102,15 @@
       "included": false,
       "head_commit": "19753350aac34f04ad8e2ee8c662845322af6941",
       "validation": "1083-passed-5-skipped;changed-file-Ruff-success;cross-repo-integration-5-of-5;Atlas-CI-run-33-success;Python-quality-run-285-success"
+    },
+    {
+      "repository": "sahandmqdm-dot/AtlasTrading",
+      "pull_request": 11,
+      "url": "https://github.com/sahandmqdm-dot/AtlasTrading/pull/11",
+      "status": "draft;depends-on-AtlasTrading-PR10;Bitget-BASE_ASSET-explicit;OKX-oiCcy-required-no-contract-fallback;source-only;production-deployment-and-lineage-pending;included-false",
+      "included": false,
+      "head_commit": "b21adbd3120e29c19a005a466236154c935d82b3",
+      "validation": "1084-passed-5-skipped;focused-Bitget-OKX-55-passed;Ruff-ignore-preexisting-E501-success;compileall-success;CI-not-yet-triggered-for-non-main-base"
     }
   ],
   "local_components_pending": [
@@ -170,7 +179,9 @@
     "atlas_market_events_api_pr_10_ci": "Atlas-CI-run-33-success;Python-quality-run-285-success;HTTPX-import-failure-fixed-in-19753350",
     "chart_analyzer_pr_86_tests": "22-passed;Ruff-success;compileall-success;provider-specific-OI-unit-contract-tests;KuCoin-OI-blocked;Atlas-source-audit-found-OKX-oi-contract-fallback;synthetic-fixtures-only",
     "chart_analyzer_pr_86_ci": "pending",
-    "atlas_oi_producer_source_audit": "Bitget-holdingAmount-base-coin-documented;OKX-oiCcy-or-oi-fallback-is-unit-unsafe;Gate-KuCoin-MEXC-dedicated-adapters-not-found-in-PR10-worktree;no-producer-modification"
+    "atlas_oi_producer_source_audit": "Bitget-holdingAmount-base-coin-documented;OKX-oiCcy-base-currency-oi-contract-count;unsafe-fallback-removed-in-PR11;Gate-KuCoin-MEXC-dedicated-adapters-not-found-in-PR10-worktree;no-deployed-collector-modification",
+    "atlas_oi_producer_pr_11_tests": "1084-passed-5-skipped;focused-Bitget-OKX-55-passed;explicit-unit-metadata-tests;OKX-contract-count-fallback-fails-closed",
+    "atlas_oi_producer_pr_11_ci": "no-run-found-for-PR-branch-base-non-default;local-full-suite-success"
   },
   "merged_work": [
     {

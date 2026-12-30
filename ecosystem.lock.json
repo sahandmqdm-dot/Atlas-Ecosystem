@@ -107,10 +107,10 @@
       "repository": "sahandmqdm-dot/AtlasTrading",
       "pull_request": 11,
       "url": "https://github.com/sahandmqdm-dot/AtlasTrading/pull/11",
-      "status": "draft;depends-on-AtlasTrading-PR10;Bitget-BASE_ASSET-explicit;OKX-oiCcy-required-no-contract-fallback;source-only;production-deployment-and-lineage-pending;included-false",
+      "status": "draft;depends-on-AtlasTrading-PR10;Bitget-BASE_ASSET-explicit;OKX-oiCcy-required-in-provider-and-PIT-assembler;canonical-export-binds-BASE_ASSET-unit;source-only;production-deployment-and-lineage-pending;included-false",
       "included": false,
-      "head_commit": "b21adbd3120e29c19a005a466236154c935d82b3",
-      "validation": "1084-passed-5-skipped;focused-Bitget-OKX-55-passed;Ruff-ignore-preexisting-E501-success;compileall-success;CI-not-yet-triggered-for-non-main-base"
+      "head_commit": "4dd2bbfb13f4a68d6aa6482c8771a294f2fa0d33",
+      "validation": "1086-passed-5-skipped;focused-OKX-snapshot-export-25-passed;focused-Bitget-OKX-provider-55-passed;Ruff-ignore-preexisting-E501-success;compileall-success;CI-not-found-for-non-default-base"
     }
   ],
   "local_components_pending": [
@@ -180,9 +180,10 @@
     "chart_analyzer_pr_86_tests": "22-passed;Ruff-success;compileall-success;provider-specific-OI-unit-contract-tests;KuCoin-OI-blocked;Atlas-source-audit-found-OKX-oi-contract-fallback;synthetic-fixtures-only",
     "chart_analyzer_pr_86_ci": "ChartAnalyzer-CI-run-1411-success;frontend-and-backend-jobs",
     "atlas_oi_producer_source_audit": "Bitget-holdingAmount-base-coin-documented;OKX-oiCcy-base-currency-oi-contract-count;unsafe-fallback-removed-in-PR11;Gate-KuCoin-MEXC-dedicated-adapters-not-found-in-PR10-worktree;no-deployed-collector-modification",
-    "atlas_oi_producer_pr_11_tests": "1084-passed-5-skipped;focused-Bitget-OKX-55-passed;explicit-unit-metadata-tests;OKX-contract-count-fallback-fails-closed",
-    "atlas_oi_producer_pr_11_ci": "no-run-found-for-PR-branch-base-non-default;local-full-suite-success",
-    "ecosystem_pr_7_latest_head_ci": "no-run-found-for-latest-contents-API-commit;prior-manifest-validation-run-55-success-on-previous-head"
+    "atlas_oi_producer_pr_11_tests": "1086-passed-5-skipped;focused-OKX-snapshot-export-25-passed;focused-Bitget-OKX-provider-55-passed;explicit-BASE_ASSET-metadata;OKX-oiCcy-only;missing-unit-export-rejected",
+    "atlas_oi_producer_pr_11_ci": "no-run-found-for-dependent-non-default-base;local-full-suite-1086-passed-5-skipped",
+    "ecosystem_pr_7_latest_head_ci": "no-run-found-for-latest-contents-API-commit;prior-manifest-validation-run-55-success-on-previous-head",
+    "atlas_oi_snapshot_path_audit": "OKXSnapshotAssembler-prior-oiCcy-to-oi-fallback-fixed;FuturesSnapshot-open_interest_unit-added;EvidenceExporter-requires-BASE_ASSET-and-hashes-unit-in-canonical-payload;missing-oiCcy-fails-closed"
   },
   "merged_work": [
     {

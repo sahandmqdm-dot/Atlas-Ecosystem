@@ -98,7 +98,7 @@
       "repository": "sahandmqdm-dot/AtlasTrading",
       "pull_request": 10,
       "url": "https://github.com/sahandmqdm-dot/AtlasTrading/pull/10",
-      "status": "draft;authenticated-readonly-market-events-api;schema-v2-clock-evidence-id;raw-hash-and-clock-evidence-preserved;legacy-events-not-pit-candidates-without-lineage;source-only;production-migration-pending;included-false",
+      "status": "draft;authenticated-readonly-market-events-api;schema-v2-clock-evidence-id;raw-hash-and-clock-evidence-preserved;legacy-events-not-pit-candidates-without-lineage;canonical-store-contract-only;VPS-producer-conformance-pending;production-migration-pending;included-false",
       "included": false,
       "head_commit": "85aedb1686bd9e050cd671e1036d947fa99bbbc4",
       "validation": "1091-passed-0-skipped-with-ChartAnalyzer-backend;focused-db-api-19-passed;cross-repo-5-of-5-providers;Ruff-compileall-diff-check-success;Atlas-CI-34-and-Python-Quality-286-green"
@@ -186,7 +186,9 @@
     "atlas_oi_snapshot_path_audit": "OKXSnapshotAssembler-prior-oiCcy-to-oi-fallback-fixed;FuturesSnapshot-open_interest_unit-added;EvidenceExporter-requires-BASE_ASSET-and-hashes-unit-in-canonical-payload;missing-oiCcy-fails-closed",
     "atlas_market_events_pr_10_tests": "1091-passed-0-skipped-with-ChartAnalyzer-backend;focused-db-api-19-passed;cross-repo-5-of-5-providers",
     "atlas_market_events_pr_10_schema": "schema-v2-additive-clock_authority_evidence_id;direct-and-batch-writers-preserve-raw_payload_hash-and-clock_authority_evidence_id;API-returns-both;legacy-missing-lineage-not-pit-candidate",
-    "atlas_market_events_pr_10_ci": "Atlas-CI-34-success;Python-Quality-286-success"
+    "atlas_market_events_pr_10_ci": "Atlas-CI-34-success;Python-Quality-286-success",
+    "atlas_edge_producer_audit": "local-untracked-edge-pilot-source-only;MarketEvent-model-and-EventStore-schema-missing-raw-payload-hash-and-clock-authority-evidence-id;ClockAuthority-sample-system_clock-untrusted;Margin6-exporter-hardcodes-raw-payload-hash-rows-zero-and-does-not-require-lineage-columns;only-Gate-orderbook-pilot-event-producer-found;deployed-VPS-collector-not-identified-or-audited;PIT-certification-blocked",
+    "atlas_market_events_pr_10_scope": "canonical-Windows-store-schema-and-read-API-contract-only;does-not-prove-VPS-producer-conformance-or-production-migration"
   },
   "merged_work": [
     {

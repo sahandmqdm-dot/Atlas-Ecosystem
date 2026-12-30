@@ -64,8 +64,10 @@
       "repository": "sahandmqdm-dot/AtlasTrading",
       "pull_request": 9,
       "url": "https://github.com/sahandmqdm-dot/AtlasTrading/pull/9",
-      "status": "draft-review-required",
-      "included": false
+      "status": "draft-review-required-runtime-paths-and-secret-explicit;included-false",
+      "included": false,
+      "head_commit": "dbb535401ece863d92400889375b1880cf2079c8",
+      "validation": "1423-tests-passed;Atlas-CI-success;Python-quality-success"
     },
     {
       "repository": "sahandmqdm-dot/APEX-Quant",
@@ -78,8 +80,10 @@
       "repository": "sahandmqdm-dot/ChartAnalyzer",
       "pull_request": 85,
       "url": "https://github.com/sahandmqdm-dot/ChartAnalyzer/pull/85",
-      "status": "draft-review-required-base-feature-windows-native-runtime",
-      "included": false
+      "status": "draft-review-required-base-feature-windows-native-runtime;OI-unit-producer-conformance-pending;included-false",
+      "included": false,
+      "head_commit": "ffe481110b87a73b23530bc5a01cf30b38588289",
+      "validation": "299-passed-1-skipped-7-warnings;ChartAnalyzer-CI-success;Ruff-success"
     }
   ],
   "local_components_pending": [
@@ -136,9 +140,12 @@
     "order_book_pit_gate": "combined-Clock-Authority-and-orderbook-sequence-freshness-gate;streams-current-session-events;verifies-every-raw-hash;replays-Bybit-u-chain-against-payload-and-stored-metadata;verifies-observed_at-against-raw-cts;stale-duplicates-ignored-gaps-blocked;read-only-API-endpoint",
     "bybit_orderbook_live_smoke": "BTCUSDT-linear-depth50-8s-220-messages-1-snapshot-219-deltas-220-accepted-0-rejected-0-reconnects;222-journal-events;graceful-stop-WAITING_FOR_SNAPSHOT;temporary-SQLite-only",
     "strategy_required_orderbook_gate": "analyze_candles(required_evidence=(order_book,),order_book_gate=...);missing-stale-mismatched-or-hash-invalid-evidence-hard-vetoes-orchestrator-and-final-adjudicator;blocks-directional-signal-and-scenarios;non-requiring-strategies-unaffected;gate-evaluator-to-engine-end-to-end-test-passed",
-    "atlas_margin_pr_9_tests": "349-passed-0-failed-3-warnings;scoped-clean-worktree-from-main;PR-draft",
+    "atlas_margin_pr_9_tests": "1423-passed-3-warnings;full-worktree-suite;DB-paths-explicit;fixed-dashboard-secret-removed;six-Nobitex-IRT-margin-symbols",
     "apex_pr_1_tests": "404-passed-1-skipped-11-subtests;full-suite-after-rebase-on-main;PR-draft",
-    "chart_analyzer_pr_85_tests": "28-passed;focused-futures-suite;PR-targets-feature/windows-native-runtime;PR-draft"
+    "chart_analyzer_pr_85_tests": "299-passed-1-skipped-7-warnings;full-backend-suite;OI-units-normalized-explicitly;read-only-bearer-required",
+    "atlas_margin_pr_9_ci": "Atlas-CI-success;Python-quality-success",
+    "chart_analyzer_pr_85_ci": "pull-request-CI-success;frontend-build-success;backend-ruff-success;backend-tests-success",
+    "chart_analyzer_pr_85_upstream_contract_gate": "Atlas-producers-must-emit-open_interest_unit-and-contract_size_base-for-CONTRACTS-before-provider-data-is-consumable;fail-closed-until-verified"
   },
   "merged_work": [
     {

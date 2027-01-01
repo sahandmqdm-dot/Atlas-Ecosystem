@@ -44,7 +44,7 @@
   "certification": {
     "python": "3.12",
     "dependency_lock": "requirements-unified.lock",
-    "dependency_lock_sha256": "c3c091cc7764b3256221e5b906f405c23961490e57622fc95e7182933be2b553",
+    "dependency_lock_sha256": "6cfc7ae26a9ba953309a6c8576f9b10120a379d8a5c84dc9ccccec8a7c3f2ff7",
     "clean_hash_install": "passed",
     "atlas_tests": "1067 passed",
     "chart_analyzer_tests": "754 passed; 2 skipped",

@@ -35,7 +35,7 @@ No merge to Main, deployment, or live execution is part of this mission. The ded
 - Atlas ASGI import: passed; Starlette application; 19 routes.
 - Exact public submodule pin verification: passed for both repositories.
 - `git diff --check`: passed.
-- The lock was generated with package hashes from the unified compatibility input; SHA-256: `c3c091cc7764b3256221e5b906f405c23961490e57622fc95e7182933be2b553`.
+- The lock was generated with package hashes from the unified compatibility input; SHA-256: `6cfc7ae26a9ba953309a6c8576f9b10120a379d8a5c84dc9ccccec8a7c3f2ff7`.
 
 ## Remaining release gates
 

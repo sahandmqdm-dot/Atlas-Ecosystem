@@ -18,7 +18,7 @@ Windows ATLAS SSoT — canonical store
         |
         +--> Read-only analysis and signal evaluation
         +--> Paper ledger
-        +--> NiceGUI monitoring dashboard
+        +--> read-only monitoring dashboard
         +--> Read-only consumer APIs
 ```
 

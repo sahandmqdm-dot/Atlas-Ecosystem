@@ -41,9 +41,11 @@ jobs:
       - name: Run umbrella tests
         run: python -m pytest -q tests
       - name: Run AtlasTrading tests
-        run: python -m pytest -q modules/AtlasTrading
+        working-directory: modules/AtlasTrading
+        run: python -m pytest -q
       - name: Run ChartAnalyzer tests
-        run: python -m pytest -q modules/ChartAnalyzer
+        working-directory: modules/ChartAnalyzer
+        run: python -m pytest -q
       - name: Import read-only Atlas ASGI application
         shell: pwsh
         run: |

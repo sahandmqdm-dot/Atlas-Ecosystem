@@ -1,0 +1,2 @@
+# Keep the public dependency lock byte-identical across Windows and Linux.
+requirements-unified.lock text eol=lf

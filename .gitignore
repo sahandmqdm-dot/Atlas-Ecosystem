@@ -14,3 +14,11 @@ __pycache__/
 node_modules/
 venv/
 .venv/
+
+
+# Private repositories are excluded from the public umbrella; local working copies are intentionally ignored.
+/modules/APEX-Quant/
+/modules/FuturesForecastEngine/
+/modules/Trading-Market-Data-Contracts/
+/reports/
+/requirements-unified-hashed.lock

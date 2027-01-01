@@ -1,0 +1,3 @@
+# Unified ATLAS Windows runtime candidate — validated on Python 3.12
+-r requirements-atlas-compat.txt
+-r requirements-chart-compat.txt

@@ -1,4 +1,4 @@
-name: Ecosystem manifest validation
+name: Public core manifest validation
 
 on:
   push:
@@ -15,36 +15,65 @@ jobs:
     steps:
       - name: Checkout umbrella repository
         uses: actions/checkout@v4
-      - name: Validate manifest and pinned gitlinks
+        with:
+          submodules: false
+      - name: Validate public manifest, gitlinks, lock, and safety contract
         shell: bash
         run: |
           python - <<'PY'
+          import hashlib
           import json
           import subprocess
           from pathlib import Path
 
-          manifest = json.loads(Path("ecosystem.lock.json").read_text(encoding="utf-8"))
+          manifest = json.loads(Path("public-core.lock.json").read_text(encoding="utf-8"))
+          ecosystem = json.loads(Path("ecosystem.lock.json").read_text(encoding="utf-8"))
           gitmodules = Path(".gitmodules").read_text(encoding="utf-8")
           repositories = manifest["repositories"]
-          assert len(repositories) >= 1, "No repositories are pinned"
+          assert set(repositories) == {"atlas", "chart_analyzer"}
+          assert set(ecosystem["repositories"]) == set(repositories)
 
           for key, entry in repositories.items():
               path = entry["path"]
-              expected_sha = entry["ref"]
+              expected = entry["ref"]
               output = subprocess.check_output(
                   ["git", "ls-tree", "HEAD", path], text=True
               ).strip()
               fields = output.split()
               assert len(fields) >= 4 and fields[0] == "160000" and fields[1] == "commit", (
-                  f"{path} is not recorded as a git submodule: {output!r}"
+                  f"{path} is not a public gitlink: {output!r}"
               )
-              actual_sha = fields[2]
-              assert actual_sha == expected_sha, (
-                  f"{key} pin mismatch: manifest={expected_sha} gitlink={actual_sha}"
-              )
-              repo_url = f"https://github.com/{entry['repository']}.git"
-              assert repo_url in gitmodules, f"Missing submodule URL: {repo_url}"
-              print(f"OK {key}: {actual_sha}")
+              assert fields[2] == expected, f"{key} gitlink pin mismatch"
+              url = entry["url"]
+              assert url in gitmodules, f"Missing public submodule URL: {url}"
+              print(f"OK {key}: {expected}")
 
-          print("Ecosystem manifest and all gitlink pins are consistent.")
+          excluded_paths = (
+              "modules/APEX-Quant",
+              "modules/FuturesForecastEngine",
+              "modules/Trading-Market-Data-Contracts",
+          )
+          for path in excluded_paths:
+              result = subprocess.run(
+                  ["git", "ls-tree", "HEAD", path],
+                  text=True,
+                  capture_output=True,
+                  check=True,
+              )
+              assert not result.stdout.strip(), f"Private gitlink remains: {path}"
+
+          certification = manifest["certification"]
+          lock_bytes = Path(certification["dependency_lock"]).read_bytes()
+          actual_hash = hashlib.sha256(lock_bytes).hexdigest()
+          assert actual_hash == certification["dependency_lock_sha256"], "Dependency lock hash mismatch"
+
+          safety = manifest["safety"]
+          assert safety == {
+              "paper_only": True,
+              "dry_run": True,
+              "monitoring_only": True,
+              "live_trading_enabled": False,
+              "execution_authorized": False,
+          }
+          print("Public manifest, two public pins, exclusions, dependency lock, and safety flags verified.")
           PY

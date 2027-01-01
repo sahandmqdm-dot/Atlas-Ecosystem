@@ -1,100 +1,83 @@
-# Atlas Ecosystem
+# ATLAS Public Core
 
-Private umbrella repository for a reproducible, pinned source checkout of the Atlas quantitative trading ecosystem.
+A reproducible, read-only source baseline for the ATLAS market-data ecosystem. AtlasTrading owns canonical market data; ChartAnalyzer consumes its read-only interfaces. The VPS is a collection and durable-transfer edge. Windows remains the canonical host for the central store, PIT evaluation, analytics, paper ledger, dashboard, and consumer APIs.
 
-> **Current release state:** source bundle is assembled and submodule pins are validated by CI. It is not yet a production-certified deployment. Runtime data, local-only QuantCommandCenter, consumer conformance, and clean-machine recovery remain outside the certified baseline.
-
-## System architecture
+## Architecture
 
 ```text
-Exchange / market providers
-          |
-          v
-   AtlasTrading
-   canonical data authority
-   validation + Clock Authority
-   market context API (read-only)
-          |
-          +------------------------------+
-          |                              |
-          v                              v
-Trading-Market-Data-Contracts      Consumer applications
-draft schemas + conformance       +-- APEX-Quant (private)
-          |                       +-- ChartAnalyzer (public)
-          |                              |
-          +------------------------------+
-                                         |
-                                         v
-                              FuturesForecastEngine
-                              research-only evaluation
+Nobitex Margin — six agreed symbols
+        |
+        v
+VPS collector + durable transfer spool
+        |
+        v
+Incremental, acknowledged transfer
+        |
+        v
+Windows ATLAS SSoT — canonical store
+        |
+        +--> Read-only analysis and signal evaluation
+        +--> Paper ledger
+        +--> read-only monitoring dashboard
+        +--> Read-only consumer APIs
 ```
 
-- **AtlasTrading** is the canonical market-data authority and system of record.
-- **Trading-Market-Data-Contracts** is the exchange-neutral schema/conformance layer. It remains draft until tested against real Atlas gateway payloads and both consumers.
-- **APEX-Quant** and **ChartAnalyzer** consume Atlas data through versioned APIs/contracts. They must not create competing canonical collectors.
-- **FuturesForecastEngine** is a research-only evaluator. It has no account, order, or execution authority and has no demonstrated trading edge.
-- Each component keeps its own Git history and CI. This umbrella records exact submodule commit pins; it is not a flattened copy of their files.
+External Futures data is confirmation-only. It never replaces Nobitex Margin as the primary source.
 
-## Reconstruct the pinned source baseline
+## Supported market universe
 
-### Windows PowerShell
+BTCUSDT, ETHUSDT, ZECUSDT, SOLUSDT, XRPUSDT, NEARUSDT — Nobitex Margin.
+
+## Safety invariants
+
+- `PAPER_ONLY=true`
+- `DRY_RUN=true`
+- `MONITORING_ONLY=true`
+- `live_trading_enabled=false`
+- `execution_authorized=false`
+- No order submission or account-write integration.
+- Stale, backfilled, missing-lineage, or untrusted-clock inputs must yield WAIT / UNAVAILABLE.
+- PIT window is exactly 168 hours UTC; target coverage is at least 98%. Coverage, lineage, and clock certification remain separate gates.
+- Runtime databases, snapshots, WAL/SHM, market history, logs, populated environment files, and credentials never belong in Git.
+
+## Public source checkout
+
+The public core intentionally includes only the public AtlasTrading and ChartAnalyzer source pins. Other private components are excluded from this public source bundle and are not vendored.
+
+Windows PowerShell:
 
 ```powershell
-git clone --recurse-submodules https://github.com/sahandmqdm-dot/Atlas-Ecosystem.git
+git clone https://github.com/sahandmqdm-dot/Atlas-Ecosystem.git
 Set-Location Atlas-Ecosystem
-./scripts/verify-pins.ps1
+./scripts/init-public-core.ps1
+./scripts/verify-public-core.ps1
 ```
 
-### Linux / macOS / Termux
+The exact component revisions are recorded in `public-core.lock.json`. Initialization fetches only the two public repositories.
 
-```bash
-git clone --recurse-submodules https://github.com/sahandmqdm-dot/Atlas-Ecosystem.git
-cd Atlas-Ecosystem
-git submodule status --recursive
-python - <<'PY'
-import json, subprocess
-from pathlib import Path
-m = json.loads(Path("ecosystem.lock.json").read_text())
-for item in m["repositories"].values():
-    actual = subprocess.check_output(
-        ["git", "-C", item["path"], "rev-parse", "HEAD"], text=True
-    ).strip()
-    if actual != item["ref"]:
-        raise SystemExit(f"PIN MISMATCH {item['path']}: {actual} != {item['ref']}")
-    print("OK", item["repository"], actual)
-PY
+## Reproducible Windows environment
+
+Use Python 3.12 and a dedicated environment:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --require-hashes -r requirements-unified.lock
+python -m pip check
+python -m pytest -q tests
+python -m pytest -q modules/AtlasTrading
+python -m pytest -q modules/ChartAnalyzer
 ```
 
-The APEX-Quant, Trading-Market-Data-Contracts, and FuturesForecastEngine submodules are private. The GitHub identity used for clone must have read access to them. Use Git Credential Manager or `gh auth setup-git`; never embed tokens in clone URLs, scripts, or files.
+The unified dependency lock is hash-pinned. Do not regenerate it from a production or unrelated developer environment.
 
-## Repository layout
+## Operational topology and recovery
 
-- `modules/AtlasTrading`
-- `modules/APEX-Quant`
-- `modules/ChartAnalyzer`
-- `modules/Trading-Market-Data-Contracts`
-- `modules/FuturesForecastEngine`
-- `ecosystem.lock.json`: canonical pin and readiness manifest
-- `scripts/verify-pins.ps1`: Windows submodule pin verifier
-- `docs/ECOSYSTEM_MIGRATION.md`: migration, data and recovery boundaries
-- `.github/workflows/manifest-check.yml`: CI verification of manifest, gitlinks and submodule URLs
+- VPS: collection, durable local spool, retryable incremental transfer.
+- Windows: canonical data store, data quality, PIT evaluation, analysis, paper ledger, dashboard, and read-only APIs.
+- A service must have one restart owner. Do not combine duplicate service managers.
+- Transfer ACK is accepted only after destination commit and read-back verification.
+- Collector failures, SQLite contention, stale heartbeats, transfer lag, disk pressure, clock trust, and per-symbol freshness must be observable.
+- Backup and restore must use a consistent SQLite backup method and a verified restore drill.
 
-## Safety boundaries
-
-- Default execution remains `DRY_RUN` / paper-only.
-- Live order submission is disabled; the umbrella does not enable it.
-- A Kill Switch is required by the system design.
-- Binance is excluded.
-- Secrets, populated environment files, exchange keys, runtime databases, market-history archives, browser profiles, logs, caches and backups must stay out of Git.
-- SQLite backup/restore tooling is included, but a real operational database restore drill has not yet been certified.
-
-## Explicitly not included in this release baseline
-
-- **QuantCommandCenter:** local-only; source/runtime/backup separation and security review are pending. It is intentionally not pinned or published here.
-- **AtlasTrading-MobileBase:** retained as a separate worktree; only selectively reviewed code has been recovered into Atlas.
-- **ChartAnalyzer PR #84:** remains Draft due to large-scale deletion/replacement risk. Do not treat the feature branch as the current pinned ChartAnalyzer release.
-- **Atlas PR #8:** provider-route correction has been merged into Atlas main; the umbrella pin is being advanced to that exact commit in the current integration update.
-
-## Readiness
-
-A successful umbrella CI proves that the manifest matches the recorded Git submodule pointers. It does **not** prove that every service starts, provider data is live, consumer integration is complete, or a trading edge exists. See the migration guide and each component's own test/build instructions.
+A successful source checkout or unit-test run does not certify live data, PIT eligibility, consumer integration, or strategy performance. PIT, lineage, clock, transfer recovery, backup restore, and read-only integration require separate evidence.

@@ -49,7 +49,7 @@ No merge to Main, deployment, or live execution is part of this mission. The ded
 
 ## Trading and PIT status
 
-PIT remains NOT CERTIFIED until the independent 168h coverage, lineage, and clock gates pass. The last known coverage was approximately 90.1%, below the 98% target. No operational directional signal may be promoted from this state. Invalid or insufficient evidence must remain WAIT / UNAVAILABLE.
+PIT remains NOT CERTIFIED until the independent 168h coverage, lineage, and clock gates pass. The latest previously reported weighted global 168h coverage was 94.2%, below the 98% target; this is historical evidence, not a current certification. No operational directional signal may be promoted from this state. Invalid or insufficient evidence must remain WAIT / UNAVAILABLE.
 
 ## Publication status
 

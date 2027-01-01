@@ -34,18 +34,17 @@ No merge to Main, deployment, or live execution is part of this mission. The ded
 - ChartAnalyzer tests: 754 passed, 2 skipped, 1 existing NumPy datetime64 timezone warning.
 - Atlas ASGI import: passed; Starlette application; 19 routes.
 - Exact public submodule pin verification: passed for both repositories.
+- Anonymous clean HTTPS clone at branch commit d435660 passed with credential prompts disabled; only the two public submodules initialized, exact pins verified, no private gitlinks present, and Public Core tests passed (11/11).
 - `git diff --check`: passed.
 - The lock was generated with package hashes from the unified compatibility input; SHA-256: `6cfc7ae26a9ba953309a6c8576f9b10120a379d8a5c84dc9ccccec8a7c3f2ff7`.
 
 ## Remaining release gates
 
-1. Run an anonymous clean clone of the pushed dedicated branch and initialize only its public submodules.
-2. Run the new Windows clean-install CI on the exact branch commit.
-3. Complete secret, credential, local-path, and runtime-data scans over the exact staged tree.
-4. Confirm public repository history and all tracked files contain no private source, populated environment file, database, WAL/SHM, market data, snapshot, event journal, or backup.
-5. Complete VPS-to-Windows transfer fault-injection, ACK idempotency, and SQLite contention tests.
-6. Complete isolated backup-restore and reboot/recovery drills.
-7. Re-certify PIT independently for exactly 168 hours UTC and at least 98% coverage across the six Nobitex Margin symbols, with separate lineage and clock certification.
+1. Complete a full secret/credential scan over the exact public tree and review historical commits for unintended private material.
+2. Confirm every tracked path and public repository history excludes private source, populated environment files, databases, WAL/SHM, market data, snapshots, event journals, and backups.
+3. Complete VPS-to-Windows transfer fault-injection, ACK idempotency, and SQLite contention tests.
+4. Complete isolated backup-restore and reboot/recovery drills.
+5. Re-certify PIT independently for exactly 168 hours UTC and at least 98% coverage across the six Nobitex Margin symbols, with separate lineage and clock certification.
 
 ## Trading and PIT status
 
@@ -53,4 +52,4 @@ PIT remains NOT CERTIFIED until the independent 168h coverage, lineage, and cloc
 
 ## Publication status
 
-Preparation and local validation are in progress. This report does not claim that a remote public branch, anonymous remote clone, GitHub Actions run, production restore, PIT certification, or live-data conformance has passed. Main merge and deployment remain out of scope.
+The dedicated public branch is pushed and PR #8 remains Draft. Anonymous clone and public-submodule pin validation passed at commit d435660. No merge to Main, deployment, production restore, PIT certification, or live-data conformance is claimed. Main merge and deployment remain out of scope.

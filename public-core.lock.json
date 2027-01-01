@@ -37,6 +37,6 @@
     "chart_analyzer_tests": "754 passed; 2 skipped",
     "public_core_tests": "11 passed",
     "pit": "not certified; 168h UTC window and 98% coverage gate remain mandatory",
-    "anonymous_remote_clone": "pending"
+    "anonymous_remote_clone": "passed at branch commit d435660c19f852b3ea30bac9045d7a5287f8f8f1"
   }
 }

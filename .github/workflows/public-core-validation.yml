@@ -1,0 +1,51 @@
+name: Public core clean Windows validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public-core.lock.json'
+      - 'ecosystem.lock.json'
+      - 'requirements-unified.lock'
+      - 'modules/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - '.github/workflows/public-core-validation.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-clean-install:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout public core and public submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-unified.lock
+      - name: Install hash-locked dependencies
+        run: python -m pip install --require-hashes -r requirements-unified.lock
+      - name: Verify dependency consistency
+        run: python -m pip check
+      - name: Verify exact public submodule pins
+        shell: pwsh
+        run: ./scripts/verify-public-core.ps1
+      - name: Run umbrella tests
+        run: python -m pytest -q tests
+      - name: Run AtlasTrading tests
+        run: python -m pytest -q modules/AtlasTrading
+      - name: Run ChartAnalyzer tests
+        run: python -m pytest -q modules/ChartAnalyzer
+      - name: Import read-only Atlas ASGI application
+        shell: pwsh
+        run: |
+          $env:PYTHONPATH = "$env:GITHUB_WORKSPACE\modules\AtlasTrading"
+          python -c "import atlas.api.app as m; assert len(m.app.routes) > 0; print('Atlas ASGI import passed:', len(m.app.routes), 'routes')"

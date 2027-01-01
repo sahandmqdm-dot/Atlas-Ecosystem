@@ -1,15 +1,6 @@
 [submodule "modules/AtlasTrading"]
 	path = modules/AtlasTrading
 	url = https://github.com/sahandmqdm-dot/AtlasTrading.git
-[submodule "modules/APEX-Quant"]
-	path = modules/APEX-Quant
-	url = https://github.com/sahandmqdm-dot/APEX-Quant.git
 [submodule "modules/ChartAnalyzer"]
 	path = modules/ChartAnalyzer
 	url = https://github.com/sahandmqdm-dot/ChartAnalyzer.git
-[submodule "modules/Trading-Market-Data-Contracts"]
-	path = modules/Trading-Market-Data-Contracts
-	url = https://github.com/sahandmqdm-dot/Trading-Market-Data-Contracts.git
-[submodule "modules/FuturesForecastEngine"]
-	path = modules/FuturesForecastEngine
-	url = https://github.com/sahandmqdm-dot/FuturesForecastEngine.git
